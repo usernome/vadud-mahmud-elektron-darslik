@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вадуд Маҳмуд — elektron darslik</title>
+  <style>
+    :root {
+      --bg: #eee6da;
+      --paper: #f7f7f4;
+      --paper-2: #fbfaf6;
+      --ink: #222;
+      --muted: #6d655b;
+      --gold: #d39a14;
+      --gold-2: #f1c64c;
+      --line: #d8d0c2;
+      --shadow: 0 22px 60px rgba(77, 52, 27, .15);
+      --radius: 30px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f5efe6, #e8dccb);
+      font-family: "Times New Roman", Georgia, serif;
+      color: var(--ink);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 20px 18px;
+      background: rgba(252, 248, 241, .94);
+      border-right: 1px solid rgba(0, 0, 0, .08);
+      backdrop-filter: blur(10px);
+      overflow: auto;
+    }
+
+    .brand {
+      padding: 22px 20px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #7b5218, #d7a22d);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.05;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, .92);
+    }
+
+    .search {
+      width: 100%;
+      margin: 16px 0 12px;
+      padding: 12px 14px;
+      border: 1px solid #d7ccb8;
+      border-radius: 16px;
+      font-size: 15px;
+      background: #fff8ef;
+      outline: none;
+    }
+
+    .side-title {
+      margin: 14px 2px 8px;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #7b6751;
+    }
+
+    .toc {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc a {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fffdf9;
+      border: 1px solid rgba(211, 154, 20, .14);
+    }
+
+    .toc a span {
+      line-height: 1.4;
+    }
+
+    .toc a strong {
+      font-size: 14px;
+      color: #8a5c10;
+      min-width: 22px;
+      text-align: right;
+    }
+
+    .main {
+      padding: 34px 28px 70px;
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto 26px;
+      padding: 34px 34px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #634114, #b88726 55%, #dbae44);
+      color: #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 28px;
+    }
+
+    .hero h2 {
+      margin: 8px 0 10px;
+      font-size: 48px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 740px;
+      font-size: 20px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .94);
+    }
+
+    .content {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-card {
+      position: relative;
+      background: var(--paper);
+      border-radius: 24px;
+      min-height: 560px;
+      padding: 28px 34px 40px;
+      border: 2px solid rgba(211, 154, 20, .6);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .page-card:before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(211, 154, 20, .55);
+      pointer-events: none;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-meta {
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+      color: #7b6f63;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .folio {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      font-size: 22px;
+      color: #2f2a23;
+      z-index: 2;
+    }
+
+    .corner {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      z-index: 1;
+      opacity: .95;
+    }
+
+    .corner:before,
+    .corner:after {
+      content: "";
+      position: absolute;
+      border: 5px solid var(--gold);
+      border-color: var(--gold) transparent transparent var(--gold);
+      border-radius: 50%;
+    }
+
+    .corner.tl {
+      left: -8px;
+      top: -8px;
+      transform: rotate(0deg);
+    }
+
+    .corner.tr {
+      right: -8px;
+      top: -8px;
+      transform: scaleX(-1);
+    }
+
+    .corner.bl {
+      left: -8px;
+      bottom: -8px;
+      transform: scaleY(-1);
+    }
+
+    .corner.br {
+      right: -8px;
+      bottom: -8px;
+      transform: scale(-1);
+    }
+
+    .corner:before {
+      width: 92px;
+      height: 92px;
+      left: 0;
+      top: 0;
+    }
+
+    .corner:after {
+      width: 58px;
+      height: 58px;
+      left: 26px;
+      top: 26px;
+    }
+
+    .chapter-head {
+      text-align: center;
+      margin: 16px 0 20px;
+    }
+
+    .chapter-head h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: .03em;
+    }
+
+    .kicker {
+      font-style: italic;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .prose,
+    .verse {
+      font-size: 20px;
+      line-height: 1.85;
+    }
+
+    .prose {
+      text-align: justify;
+      text-indent: 2.4em;
+      padding: 0 12px;
+    }
+
+    .prose br+br {
+      display: block;
+      content: "";
+      margin-top: 12px;
+    }
+
+    .verse {
+      white-space: normal;
+      padding: 0 12px;
+    }
+
+    .cover-page .page-inner,
+    .imprint-page .page-inner,
+    .center-page .page-inner {
+      text-align: center;
+    }
+
+    .cover-page .verse {
+      font-size: 30px;
+      line-height: 1.7;
+      font-weight: 700;
+      padding-top: 44px;
+    }
+
+    .imprint-page .verse,
+    .endpage {
+      font-size: 23px;
+      line-height: 1.65;
+    }
+
+    .memory-head .kicker {
+      text-align: right;
+      padding-right: 24px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 10px 8px 0;
+      margin: 0;
+    }
+
+    .toc-list li {
+      margin: 10px 0;
+    }
+
+    .toc-list a {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 24px;
+    }
+
+    .toc-list .dots {
+      border-bottom: 3px dotted #3d3225;
+      transform: translateY(-6px);
+    }
+
+    .placeholder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .placeholder-box,
+    .placeholder-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      border: 2px dashed rgba(211, 154, 20, .7);
+      border-radius: 18px;
+      background: #fffaf0;
+      color: #7f6b52;
+      font-size: 24px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .endpage {
+      padding: 18px 16px 0;
+    }
+
+    .gallery-page .folio {
+      display: none;
+    }
+
+    mark {
+      background: #ffe8a5;
+      padding: 0 .12em;
+      border-radius: .2em;
+    }
+
+    .top {
+      position: fixed;
+      right: 20px;
+      bottom: 18px;
+      text-decoration: none;
+      background: #7b5218;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, .08);
+      }
+
+      .main {
+        padding: 22px 14px 70px;
+      }
+
+      .hero h2 {
+        font-size: 34px;
+      }
+
+      .page-card {
+        padding: 22px 20px 40px;
+      }
+
+      .prose,
+      .verse {
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      .toc-list a {
+        font-size: 19px;
+      }
+
+      .corner {
+        width: 80px;
+        height: 80px;
+      }
+
+      .corner:before {
+        width: 58px;
+        height: 58px;
+      }
+
+      .corner:after {
+        width: 34px;
+        height: 34px;
+        left: 18px;
+        top: 18px;
+      }
+
+      .placeholder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout" id="top">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Elektron darslik</h1>
+      </div>
+      <input id="searchBox" class="search" type="search" placeholder="Matndan qidiring..." />
+      <div class="side-title">Boʻlimlar</div>
+      <nav class="toc"><a href="#page-2"><span>Bibliografik ma’lumot</span><strong>2</strong></a><a
+          href="#page-3"><span>VADUD MAҲMUD (1897–1975)</span><strong>3</strong></a><a
+          href="#page-4"><span>Soʻzboshi</span><strong>4</strong></a><a
+          href="#page-6"><span>Gʻazallar</span><strong>6</strong></a><a
+          href="#page-7"><span>Muhammas</span><strong>7</strong></a><a
+          href="#page-8"><span>Baytlar</span><strong>8</strong></a><a
+          href="#page-8"><span>Fardlar</span><strong>8</strong></a><a
+          href="#page-9"><span>Ruboiylar</span><strong>9</strong></a><a href="#page-53"><span>Vадуд Маҳмуд рубоийлари
+            матнидан фотонусха намуналари</span><strong>53</strong></a><a href="#page-58"><span>Ilmu ma’rifat tajassumi.
+            Xotira</span><strong>58</strong></a><a href="#page-71"><span>Mundarija</span><strong>71</strong></a><a
+          href="#page-72"><span>Nashr ma’lumotlari</span><strong>72</strong></a></nav>
+    </aside>
+    <main class="main">
+      <section class="hero">
+        <div class="kicker">XX asr Samarqand adabiy harakatchiligi</div>
+        <h2>Вадуд Маҳмуд</h2>
+      </section>
+      <div class="content">
+        <section class="page-card center-page imprint-page" id="page-2">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 2</div>
+          <div class="page-inner">
+            <div class="verse">УЎК: 821.512.133.09"1920/1990"<br />
+              КБК: 83.3(5Ў)"1920/1990"<br />
+              X 92<br />
+              Зебинисо Хуррамова, ХХ аср Самарқанд адабий ҳаракатчилиги<br />
+              мумтоз адабиёт вакиллари (1920-1990 йиллар) [Матн]: Қайта<br />
+              тўлдирилган нашр. Ўқув-услубий қўлланма. - Самарқанд:<br />
+              “Mahorat”, 2025 йил, 72 бет.<br />
+              Китоб филология факультетларининг матншунослик ва<br />
+              адабий манбашунослик таълим йўналиши бакалавриат босқичида<br />
+              таҳсил олаётган талабаларга “ХХ аср матншунослиги” ҳамда<br />
+              “Матншунослик ва адабий манбашунослик асослари” фанларидан<br />
+              амалий ва семинар машғулотларига мўлжалланган.<br />
+              Масъул муҳаррир ва сўзбоши муаллифи:<br />
+              Шуҳрат Сирожиддинов,<br />
+              филология фанлари доктори,профессор<br />
+              Тақризчи:Баҳодир Каримов<br />
+              филология фанлари доктори, профессор<br />
+              Транслитерация қилувчи, нашрга тайёрловчи ва таржимон:<br />
+              З. Хуррамова, Самарқанд давлат чет тиллар институти<br />
+              Мазкур тўплам Ўзбекистон Республикаси Олий ва ўрта<br />
+              махсус таълим вазирлигининг 2020-йил 20 ноябрдаги 87-02-535сонли хатида кўрсатилган “тарих ва филология
+              йўналишларида<br />
+              таълим олаётган талабаларга тарихий манбалар (қўлёзмалар)дан<br />
+              фойдаланган ҳолда ўқув машғулотларини олиб бориш ҳамда араб<br />
+              алифбосидаги қўлёзмаларни ўзбек тилига транслитерация қилиш<br />
+              вазифаси”нинг ижроси доирасида бажарилган.<br />
+              ISBN: 978-9943-8853-5-6<br />
+              © Зебинисо Хуррамова<br />
+              © «МАҲОРАТ», 2025</div>
+          </div>
+          <div class="folio">2</div>
+        </section>
+        <section class="page-card center-page cover-page" id="page-3">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 3</div>
+          <div class="page-inner">
+            <div class="verse">ВАДУД МАҲМУД<br />
+              (1897-1975)<br />
+              Биё, одам шав, эй ноодамизод,<br />
+              Зи кирдорат бигардад олам обод.</div>
+          </div>
+          <div class="folio">3</div>
+        </section>
+       <section class="page-card prose-page" id="page-4">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="page-meta">Саҳифа 4</div>
+
+  <div class="page-inner">
+    <div class="chapter-head">
+      <div class="kicker">Kirish</div>
+      <h2>СЎЗБОШИ</h2>
+    </div>
+
+    <div class="prose">
+
+      <p>
+        Қатағон қурбонлари ҳақида гап кетганда номи бодбод тилга олинадиган ижодкорлардан бири Вадуд Маҳмуд (1897–1975) бўлиб, унинг кейинги ҳаёти, ижоди борасида батафсил маълумотлар кўп эмас.
+      </p>
+
+      <p>
+        Сўнгги йилларда тадқиқотчи томонидан ижодкорнинг илмий тадқиқот, бадиий ва хотира шаклидаги бир қатор асарлар ёзиб қолдирганлиги аниқланди. Самарқанд адабий муҳитининг асрлар давомида таркибий қисми саналган зуллисонайнлик анъанаси Вадуд Маҳмуд ижодида ўзининг ёрқин ифодасини топган.
+      </p>
+
+      <p>
+        Чунки ижодкор адабий–танқидий изланишларида ҳам, бадиий ижодда ҳам икки тилда бир хил маҳорат билан қалам тебратган. Шунингдек, ХХ аср бошларида олиб борган долзарб мавзулардаги илмий тадқиқотлари ва ҳозиржавоб публицистик мақолалари ўз даврининг таниқли ижодкорлари томонидан ижобий баҳоланган эди.
+      </p>
+
+      <p>
+        Шоирнинг 20-йиллар матбуот саҳифаларида эълон қилинган ўзбек тилидаги назмий ва насрий шеърлари кейинги ижод намуналаридан тубдан фарқ қилади. Ушбу шеърларда ўша давр руҳий-маънавий, ижтимоий-сиёсий муҳит нафаси, ишонч, тараддуд, тушкунлик ва яна келажакка умид сингари турли руҳий эврилишлари акс этади.
+      </p>
+
+      <p>
+        Вадуд Маҳмуд қамоқдан чиққандан сўнг форстожик тилида ёзган мингдан ортиқ рубоийларини жамлаб тўплам тузган. Бу тўплам зуллисонайн адиб томонидан мумтоз шеърият анъаналари, хусусан, рубоий жанрининг ХХ асрнинг 50–60 йилларида ҳам давом этганини ва ривожлантирилганини кўрсатади.
+      </p>
+
+      <p>
+        Шоирнинг ижтимоий-сиёсий, ишқий, ҳасби ҳол, пейзаж ва панд-насиҳат мавзусидаги рубоийлари фалсафий мазмун-моҳияти ҳамда бадиий жиҳатлари билан ўқувчиларни бефарқ қолдирмайди.
+      </p>
+
+    </div>
+  </div>
+
+  <div class="folio">4</div>
+</section>
+
+
+<section class="page-card" id="page-5">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="page-meta">Саҳифа 5</div>
+
+  <div class="page-inner">
+    <div class="prose">
+
+      <p>
+        Рубоийларни ўқир экансиз, шоир бошидан кечирган қатағон азоблари, совуқ Россия ўрмонларида қолган навқирон йиллар армони, жадид сифатидаги Туркистон халқларини озод, фаровон кўриш истагининг барбод бўлиши, мавжуд тузум қашшоқлаштириб қўйган мафкуравий-маънавий ҳаёт — барча-барчаси Сизни ҳам изтиробга солади, ўйлантиради.
+      </p>
+
+      <p>
+        Шу билан бирга китобхонни тарихимизнинг мураккаб ва зиддиятли саҳифалари ҳақидаги тасаввурларини бойитишга хизмат қилади.
+      </p>
+
+      <p>
+        Вадуд Маҳмуд 30-йилларда Тошкент қамоқхонасида ўз даврининг йирик диний уламоси Носирхон Тўра Камолхон Тўраев билан бир неча ой мобайнида битта камерада сақланган ва бу улуғ инсон хусусидаги хотираларини кейинчалик “Девмард” номи билан қоғозга туширган.
+      </p>
+
+      <p>
+        Ушбу хотираларнинг З. Хуррамова томонидан ўзбек тилига таржима қилиниши айниқса аҳамиятли. Бу улуғ инсоннинг азиз умри шу Ватан озодлиги, шу халқ равнақи йўлида қурбон бўлганини кўрсатувчи мазкур хотиралар Вадуд Маҳмуд бевосита ўзи гувоҳ бўлган у қора кунлар хотираларда жуда таъсирли баён этилган.
+      </p>
+
+      <p>
+        Таржимон муаллиф услубини сақлаган ҳолда Вадуд Маҳмуднинг ушбу миллат фидойисига нисбатан юрагида сақлаган чексиз туғёнларини, қалбидаги аламли изтиробларини, ғамгин хотираларини ўқувчига етказиб беришга ҳаракат қилган.
+      </p>
+
+      <p style="text-align:right; margin-top:30px;">
+        Шуҳрат Сирожиддинов,<br>
+        филология фанлари доктори, профессор
+      </p>
+
+    </div>
+  </div>
+
+  <div class="folio">5</div>
+</section>
+        <section class="page-card poetry-page" id="page-6">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 6</div>
+          <div class="page-inner">
+            <div class="chapter-head">
+              <h2>ҒАЗАЛЛАР</h2>
+            </div>
+            <div class="verse">
+              Панҷ рӯзе офтобу моҳтоб,<br />
+              Пеши рӯи мо намояд обу тоб.<br />
+              Баъд аз он мо бигзарем аз ин саро,<br />
+              Бо ҳазорон дарду ҳасрат, печу тоб.<br />
+              Монад ин дунёву монад ҳарчӣ ҳаст,<br />
+              Гарди мо гум гардад андар осиёб.<br />
+              Рӯи хоки мо битобад он замон,<br />
+              Осмону моҳтобу офтоб.<br />
+              Мо бихобем он замон мадҳушу маст,<br />
+              Бехабар аз буду нобуди сароб.<br />
+              Соли 1947.<br />
+              ***<br />
+              Ту офтобиву ман шамъи мурдаам гирён,<br />
+              Ба як нигоҳ маро зинда кун, биё хандон.<br />
+              Бидоштам сӯи ту ман ин дили сӯзон,<br />
+              Зимеҳри дилафрӯз, як партаве афшон.<br />
+              Бикуш ба як нигаҳ,эй шӯхчашми моҳвашон,<br />
+              Ки маст мурдан хоҳам ҳаме пиёлакашон.<br />
+              Ба ҷустуҷӯи ту, эй ахтари самои баланд,<br />
+              Миёни абри сиёҳам фитода зору нажанд.<br />
+              Ба кокули шом аз маҳи нав шона заданд,<br />
+              Ва чӣ савдо ба сари маҳраму бегона заданд.</div>
+          </div>
+          <div class="folio">6</div>
+        </section>
+        <section class="page-card poetry-page" id="page-7">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 7</div>
+          <div class="page-inner">
+            <div class="verse">ҲОФИЗ ҒАЗАЛИГА ВАДУД МАҲМУД<br />
+              МУХАММАСИ<br />
+              Чу гиря ин ҳама дар дида нам нахоҳад монд,<br />
+              Чу ҷаври ин ҳама ҷуз қадди хам нахоҳад монд,<br />
+              Ва инчунин бигӯянд алам нахоҳад монд,<br />
+              “Расид мужда, ки айёми ғам нахоҳад монд,<br />
+              Чунон намонду чунин низ ҳам нахоҳад монд”.<br />
+              Чӣ шӯрбахт будам ман, ки дилфигор шудам,<br />
+              Ба дасти дӯст ба чандин бало дучор шудам,<br />
+              Асиру банду гирифтори оҳу зор шудам,<br />
+              “Ман арчи дар назари ёр хоксор шудам,<br />
+              Рақиб низ чунин мӯҳтарам нахоҳад монд”.<br />
+              Гирифта буд ҷаҳонро зи ҳар тараф бедод,<br />
+              Ҳамезадем зи ҷавру ситам ҳама фарёд,<br />
+              Дар он даме, ки умеди наҷот рафт ба бод,<br />
+              “Суруши олами ғайбам башорати хуш дод,<br />
+              Ки кас ҳамеша гирифтори ғам нахоҳад монд”.<br />
+              Ҳавойи туст, нигоро, ки сохт девона,<br />
+              Миёни мардуми олам шудем афсона,<br />
+              Ду рӯз беш на ин умри мо дар ин лона,<br />
+              “Ғанимате шумор, эй шамъ, васли парвона,<br />
+              Ки ин муомала то субҳидам нахоҳад монд”.<br />
+              Зи ҳад фузун бувад афтодагон дар ин саҳро,<br />
+              Басе зи ишқ дилу ҷон супурдагон тақво,<br />
+              Умеди васл чӣ аз ҳамчу остони саро,<br />
+              “Чу пардадор ба шамшер занад ҳамаро,<br />
+              Касе муқими ҳарими ҳарам нахоҳад монд”.</div>
+          </div>
+          <div class="folio">7</div>
+        </section>
+        <section class="page-card poetry-page" id="page-8">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 8</div>
+          <div class="page-inner">
+            <div class="verse">Бикун тараҳҳуме, эй нури чашми аҳли басар,<br />
+              Ту бештар зи ҳама воқифӣ ба ҳоли башар,<br />
+              Зи рӯйи лутф нигоҳе ба раҳм кун, бингар,<br />
+              “Бар ин равоқи забарҷад навиштаанд ба зар,<br />
+              Ки ҷуз накӯии аҳли карам нахоҳад монд”.<br />
+              БАЙТЛАР<br />
+              Нахе зи кокули ту ончунон бибастам банд,<br />
+              Ки нагсиланд маро аз ту сад ҳазор каманд.<br />
+              ***<br />
+              Фароз шуд ба сари мо яке самои баланд,<br />
+              Ки офтоб бимонд аз паяш бурида каманд.<br />
+              Соли 1947.<br />
+              ФАРДЛАР<br />
+              Боз ин як рӯзи ман бе ӯ гузашт,<br />
+              Боз оби чашми ман бар рӯ гузашт.<br />
+              ***<br />
+              Хабар диҳед ғизолони кӯҳу саҳроро<br />
+              Дигар ба ман напарронанд тири иморо.<br />
+              ***<br />
+              Сабо, ин бариди диёри ҳабибам,<br />
+              Паёме бар аз доғи дил бар табибам.</div>
+          </div>
+          <div class="folio">8</div>
+        </section>
+        <section class="page-card poetry-page" id="page-9">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 9</div>
+          <div class="page-inner">
+            <div class="chapter-head">
+              <h2>РУБОИЙЛАР</h2>
+            </div>
+            <div class="verse">
+              Омад саҳаре нидо зи бутхонаи мо,<br />
+              К-он ошиқи шамъи ҳусни парвонаи мо,<br />
+              Бархез, ки ёри дилнишин омадааст,<br />
+              Гӯяд, ки: “Куҷост он, ки девонаи мо”.<br />
+              Мазмуни: Тонгда бутхонамиздан бир овоз келди: эй<br />
+              бизнинг ҳуснимиз шамъига парвона ошиқ, тургил, юракдан<br />
+              жой олган жонона келган ва“Қани бизнинг девонамиз?деб сўрайди.<br />
+              ***<br />
+              “Ҳу” гӯяму гардам ин замон бепарво,<br />
+              “Ҳу” гӯяму аз кавну макон бепарво,<br />
+              “Ҳу” бошаду донишам, надонам ҷуз Ҳу,<br />
+              “Ҳу” бошаду ҳар ҷамъ аз он бепарво.<br />
+              Мазмуни: “Ҳу” (яъни Худо)дейману бу замон бепарво<br />
+              юраман, “Ҳу” дейману бутун борлиққа бепарводирман. У<br />
+              бӯлса-ю илмим, “Ҳу”дан бошқасини билмасам,“Ҳу”(Аллоҳ)<br />
+              мавжуддир,бироқ кўпчилик инсонлар унга бепарво.</div>
+          </div>
+          <div class="folio">9</div>
+        </section>
+        <section class="page-card poetry-page" id="page-10">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 10</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Дар шавқи ту, эй дилбари симобниқоб,<br />
+              Дил сӯхт дар оташу ҷигар гашт кабоб,<br />
+              Оби рухи ту ба ҳуш оварда маро,<br />
+              Кай аз майи лаъли ту шавам масту хароб?<br />
+              Мазмуни:<br />
+              Эй<br />
+              оинаюзли<br />
+              дилбарим,<br />
+              сенинг<br />
+              иштиёқингда, юрак ўтда ёнди-ю, жигар кабобга айланди.<br />
+              Сенинг гӯзал чехранг мени ҳушимга келтирди ва энди<br />
+              қачон лаълинг майидан масту хароб бўламан.<br />
+              ***<br />
+              Дар барф ниҳон шудем, чун лолаи сурх,<br />
+              Ин аст, ки мекашем мо нолаи сурх,<br />
+              Кай бошад ин, ки барфи сард об шавад?<br />
+              То канда шавад зи чашми мо ҷолаи сурх?<br />
+              Мазмуни:Қизил лола каби қор қўйнида яширин<br />
+              қолдик. Шу сабаб қизил (қон рангида) нола, фарёд<br />
+              чекамиз. Қачон бу совуқ қорлар эрийди ва кўзимиздан<br />
+              оққан қизил дўл, қон кӯз ёшларимиз тўхтайди.</div>
+          </div>
+          <div class="folio">10</div>
+        </section>
+        <section class="page-card poetry-page" id="page-11">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 11</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй, бехабарони даҳр, хомӯш шавед,<br />
+              Даст аз гулӯи ҳарими бечора кашед,<br />
+              Монед шумо васвасаву фитнагарӣ,<br />
+              Ҳам бар худу ҳам бар дигарон бад макунед.<br />
+              Мазмуни: Эй дунёбехабарлар, тинчланингиз, бечора<br />
+              кишилар ҳақидан қўлингизни тортинг. Васваса ва<br />
+              фитналарни қўйинг ва ўзингизга ҳам ўзгаларга ҳам зарар<br />
+              етказманг.<br />
+              ***<br />
+              Дар ними шаб он парданишин меояд,<br />
+              Бо ман зи паси парда сухан фармояд,<br />
+              Гӯяд ба кинояҳо басе ҳарф ба ман,<br />
+              Бедор, ки мешавам ба ман нанмояд.<br />
+              Мазмуни: Ярим тунда парданишин, яъни хилватда<br />
+              ӯтирган ёр келади ва мен билан юзин пардасини очмай,<br />
+              киноялар билан сўзлайди. Шу пайт уйғониб кетаман ва ҳеч<br />
+              нарса кӯзимга кӯринмайди. Булар ҳаммаси хаёлимда юз<br />
+              беради.</div>
+          </div>
+          <div class="folio">11</div>
+        </section>
+        <section class="page-card poetry-page" id="page-12">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 12</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Онон, ки зи айш коми дил мехоҳанд,<br />
+              В-онон, ки пайи ному шараф ҷон коҳанд,<br />
+              Бар оинаи саҳар чу бар худ нигаранд,<br />
+              Бинанд, ки зери чирки қаъри чоҳанд.<br />
+              Мазмуни: Айшу ишрат билан кўнгли истаганини<br />
+              қилишни хоҳлаганлар ва шон-шуҳрат учун жонини<br />
+              қийнаганлар, тонг кӯзгуси, яъни Ҳақиқат кӯзгусида<br />
+              ўзларига боқсалар, англайдиларки чуқур чоҳнинг<br />
+              чиқиндилари остида қолибдилар.<br />
+              ***<br />
+              Чун банд шудем дар суроғат, ё Раб,<br />
+              Гуфтем ба мункиронат: «Ас-сиҷну аҳаб",<br />
+              Зеро, ки банд шудем ҷумла авҳоми талаб,<br />
+              Дур аз Ҳақу аз ҳақиқату аз матлаб.<br />
+              Мазмуни: Ё Раб, сени излашдан тонмадик ва доимо шу<br />
+              билан банд бӯлдик ва мункирларингга, яъни сени инкор<br />
+              этгувчиларга "Ас-сижну аҳаб" - бундан кўра зиндон<br />
+              яхшироқ дедик. Зероки барчамиз хаёллар оғушида Ҳақдан,<br />
+              Ҳақиқатдан, мақсаддан узоқлашдик.</div>
+          </div>
+          <div class="folio">12</div>
+        </section>
+        <section class="page-card poetry-page" id="page-13">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 13</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Пурсӣ ту, ки миллатам кӣ, ҷинсам чист,<br />
+              В-аз ин ақвом нисбати ман бо кист?<br />
+              Ман ҳамҷинсам бо он, ки ӯ одамӣ аст,<br />
+              Он кас, ки набошад одамӣ аз ман нест.<br />
+              Мазмуни: Мендан миллатинг нима, жинсинг ким, қайси<br />
+              қавму халққа мансубсан деб сўрайсан. Мен кимда<br />
+              одамийлик бўлса, ўша билан ҳамжинсман ва кимдаки<br />
+              одамийлик бўлмаса — у мендан эмас.<br />
+              ***<br />
+              Дар дашту само гулшани хуршед шукуфт,<br />
+              Инро, ки бидид мурғу гул барошуфт,<br />
+              Рафту бӯсид рӯи гулрову гуфт:<br />
+              "Бархез, ки меравад дами гуфтушукуфт".<br />
+              Мазмуни: Саҳро-ю дала-даштларда қуёш порлади. Бу<br />
+              ҳолни кўрган қушлару гуллар ошуфта бўлди. Булбул бориб<br />
+              гулнинг юзидан бўса олди-ю, деди: "Уйғон, ширин, гулдай<br />
+              очилган давринг ўтиб кетмоқда".</div>
+          </div>
+          <div class="folio">13</div>
+        </section>
+        <section class="page-card poetry-page" id="page-14">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 14</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ишқ аст адиби булбули лолапараст,<br />
+              З-он аст, ки парвона бувад ҳолапараст,<br />
+              Сар то сари коинот маҳви ишқ аст,<br />
+              Эй дил, ту чӣ ғафлатзадаи нолапараст?<br />
+              Мазмуни:Лолани севгувчи булбулнинг устози ишқдир,<br />
+              парвонанинг шамга урилиши ишқдандир. Бутун борлиқ,<br />
+              коинотни ишқ маҳв этмиш, эй кўнгил, сен нега ғафлатда<br />
+              қолиб, нола чекасан?<br />
+              ***<br />
+              Партофтаам ҷисм, ки аз обу гил аст,<br />
+              Бардоштаам қадаҳ, ки пур сӯзидил аст,<br />
+              Дасту сару чашм сӯйи ту гашт баланд,<br />
+              Як теғ, инак фишон, ки хунам биҳил аст.<br />
+              Мазмуни: Жисмимдан кечдим, зеро у тупроқ ва<br />
+              сувдан яралган. Қадаҳ кўтардим, дарду азобларга тўла.<br />
+              Қўлу бошим, кўзларим билан сенга томон интилдим, бир<br />
+              тиғ юбор– булар гуноҳим бўлса қонимдан кеч.</div>
+          </div>
+          <div class="folio">14</div>
+        </section>
+        <section class="page-card poetry-page" id="page-15">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 15</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй ҷониман, ин ҷаҳон пур аз дарду ғам аст,<br />
+              Шодию тараб дар ин хароби торик кам аст,<br />
+              Дилтанг машав, ғусса махӯр, бок мадор,<br />
+              Ки нӯш ба неш доим ин ҷо баҳам аст.<br />
+              Мазмуни: Азизим, бу дунё дарду ғамга тўладир, бу<br />
+              қоронғу хароба(дунё)да шодлику қувонч камдир. Сиқилма,<br />
+              ғам чекма, қўрқмагил ҳеч ҳам, чунки бу ерда асал билан<br />
+              заҳар доим биргадир.</div>
+            <div class="verse">***<br />
+              Пажмурда шудаст навбаҳорат, эй дӯст,<br />
+              Афтод равоқи навбаҳорат, эй дӯст.<br />
+              Олуда хазонему яхистон бандем,<br />
+              Бинем, магар зи нав баҳорат, эй дӯст?<br />
+              Мазмуни: Эй дўст, навбаҳоринг хазон бӯлибди, бахт<br />
+              гунбазинг вайрон бӯлди. Хазонга ўралган музликларда<br />
+              асирликдамиз, яна баҳорингни кўриш насиб қилармикан, эй<br />
+              дўст?</div>
+          </div>
+          <div class="folio">15</div>
+        </section>
+        <section class="page-card poetry-page" id="page-16">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 16</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Умрам, ки чу об даргузар буд ҳаме,<br />
+              Мерафт ба беҳуда наёсуда даме,<br />
+              Маҳбусии сӣ сол, тасаллӣ мешуд,<br />
+              Ин ҳам бигузашт, умр ҳам монд каме.<br />
+              Мазмуни: Умр сувдай шитоб билан, беҳуда ва бекор,<br />
+              осудалик кӯрмасдан ӯтмоқда. Маҳбусликда ўтган ўттиз<br />
+              йил тасалли бўлгандай, лекин бу ҳам ўтиб умр ҳам кам<br />
+              қолди.<br />
+              ***<br />
+              Ман омадаам ба даҳр то завқ барам,<br />
+              На аз меҳнат ба гарданам тавқ барам,<br />
+              Машғуфи тамошои гулу ранг шавам,<br />
+              Маст аз дидор шавам, раҳи шавқ барам.<br />
+              Мазмуни: Мен дунёдан завқ олиб яшаш учун<br />
+              келганман, фақат меҳнат қилиб, ёмон тамға олиш учун<br />
+              эмас. Гулу ранглар гўзаллигидан шодланишни, дийдордан<br />
+              маст бўлиб, шавқ йўлидан боришни истайман.</div>
+          </div>
+          <div class="folio">16</div>
+        </section>
+        <section class="page-card poetry-page" id="page-17">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 17</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Мо ошиқи рӯӣ хӯбрӯён астем,<br />
+              Дилбанди хами зулфи парешон астем,<br />
+              Ҳар ҷо, ки бути хуб бувад-Каъбаи мост,<br />
+              Дур аз рухи бут чу номусулмон астем.<br />
+              Мазмуни: Биз гўзаллар ҳуснининг ошиғимиз,<br />
+              қайрилган паришон зулф дилбандимиз. Қайдаки гўзал юзли<br />
+              санам кўрсак, ўша бизнинг Каъбамиз ва ул гул юзли бутдан<br />
+              узоқда номусулмонмиз.<br />
+              ***<br />
+              Ман гиря намекунам, ки душман хандад,<br />
+              Ман ғусса намехӯрам, ки Ҳақ напсандад,<br />
+              Ин заҳмату ранҷе, ки маро ӯ додаст,<br />
+              Ҷуз нури шукр, ба мағзи дил, кай бандад?<br />
+              Мазмуни: Мен йиғламайман. Чунки бундан душман<br />
+              қувонади. Мен ғусса ҳам чекмайман, зеро Аллоҳ буни<br />
+              (ношукур банда деб) маъқул билмайди. У, яъни Аллоҳ менга<br />
+              берган заҳматлару азоблар ҳам қалбимга шукроналик<br />
+              нурини ҳадя этади ва яхши кунларга қалбда умид<br />
+              уйғотади.</div>
+          </div>
+          <div class="folio">17</div>
+        </section>
+        <section class="page-card poetry-page" id="page-18">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 18</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Мӯсоҳунар аст дасти мо байзокор,<br />
+              Исовашем рӯӣмо партавдор,<br />
+              Юсуфсифат - арчӣ фитодем ба ғор,<br />
+              Айюбвафо, сабр бувадмон бисёр.<br />
+              Мазмуни: Бизнинг қӯлимиз Мусо пайғамбар қӯлидай<br />
+              файзлидир ва юзимиз Исо пайғамбар юзидай нурли. Юсуф<br />
+              пайғамбар каби ғор, яъни зиндонга тушган бӯлсак ҳам,<br />
+              Айюб пайғамбарнинг вафо-сабри бор бизда.</div>
+            <div class="verse">***<br />
+              Булбул пагаҳон ба гул ҳамекард нигоҳ,<br />
+              Мегашт ба даври-даврашу мезад оҳ,<br />
+              Охир зи лабаш бибӯсиду оҳиста,<br />
+              Бӯса бигрифт, гул аз ин зад қоҳ-қоҳ.<br />
+              Мазмуни: Булбул тонг чоғи гулга қараб, унинг<br />
+              атрофида чарх уриб оҳ чекарди. Сўнг секингина гул юзидан<br />
+              бўса олди ва гул бундан қаҳ-қаҳ уриб кулди.</div>
+          </div>
+          <div class="folio">18</div>
+        </section>
+        <section class="page-card poetry-page" id="page-19">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 19</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Лаъли лаби ту чеҳраи ман гулгун кард,<br />
+              Зулфи сияҳат бахти маро вожгун кард,<br />
+              Чоҳи занахат оби ҳаётам бахшид,<br />
+              Чашми мастат ба ҷониман шабхун кард.<br />
+              Мазмуни:<br />
+              Лаъли<br />
+              лабинг<br />
+              юзларимни<br />
+              гулгун<br />
+              (хурсанд)қилди, қаро зулфинг бахтимни барбод айлади.<br />
+              Занахинг чуқурчаси ҳаёт бағишлади, мастона кўзинг<br />
+              жонимга (тўсатдан) ҳужум айлади.<br />
+              ***<br />
+              Эй аҳли диёр, чашми худ боз кунед,<br />
+              Ёриву бародарӣ сару соз кунед.<br />
+              Инсон ҷинси шариф бошад рафтор,<br />
+              Ҳамсанг баноми хеш оғоз кунед.<br />
+              Мазмуни: Эй аҳли диёр, кўзингизни очинг, бирбирингизга ёр-биродарлик йўлини тутинг. Инсон<br />
+              шарифзотдир ва барча амалларда инсон номига сазовор<br />
+              бўлинг.</div>
+          </div>
+          <div class="folio">19</div>
+        </section>
+        <section class="page-card poetry-page" id="page-20">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 20</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ҷонон, ки маро бачоҳи торик фиканд,<br />
+              Гуфтам: “Ба раҳат зи хуни ман зан гулбанд”,<br />
+              Гуфто:“Ки зи ашки поки худ дар офоқ<br />
+              Ойина бибанд, то рухамро бинанд”.<br />
+              Мазмуни: Жонон мени қоронғу чоҳга ташлади, унга:<br />
+              йўлингга менинг қонимдан гулбанд айла дедим. Деди:"Пок<br />
+              кўз ёшларингни уфққа кўзгу қилиб тут, токи одамлар<br />
+              юзимни кўрсинлар".<br />
+              ***<br />
+              Ҳар ваҷҳи камол ошноям ояд,<br />
+              Ҳар ҳусни ҷамол дилрабоям ояд.<br />
+              Чӣ нақш шудаст таъбия дар олам,<br />
+              Ки дар ҳама ҷо як Худоям ояд.<br />
+              Мазмуни: Ҳар бир камолот соҳиби яқинимдир, ҳар<br />
+              бир гўзал дилбаримдир. Дунёда нимаики яралган бўлса,<br />
+              барчаси ягона Худонинг ўзидир.</div>
+          </div>
+          <div class="folio">20</div>
+        </section>
+        <section class="page-card poetry-page" id="page-21">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 21</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Кай ин шаби мо гардад маҳтобистон?<br />
+              Кай рӯзи зимистон бишавад тобистон?<br />
+              Кай хористон зи нав бишукуфад гул- гул?<br />
+              Кай бедор шавад кишвар аз хобистон?<br />
+              Мазмуни: Қачон бизнинг кечаларимиз ойдин бўлади,<br />
+              қачон қиш кунлари ўтиб ёз келади? Қачон тиканзорлар<br />
+              бошқатдан гул-гул очилиб, қачон мамлакат ғафлат<br />
+              уйқусидан уйғонади?</div>
+            <div class="verse">***<br />
+              Дар омадану н-омадан набудам мухтор,<br />
+              Рафтан ҳам аз ҷаҳон бувад охир кор,<br />
+              Тарси ман аз он, ки ҷахди вофӣ накунам,<br />
+              В-аз коси камолот нагардам саршор.<br />
+              Мазмуни:Келишу келмаслик менинг ихтиёримда йўқ эди,<br />
+              ниҳоят бу дунёдан кетишим ҳам шундайдир. Лекин комил<br />
+              бӯлиш учун ҳаракат қилмасдан, камолотга етмасдан бу<br />
+              дунёдан кетишдан қўрқаман.</div>
+          </div>
+          <div class="folio">21</div>
+        </section>
+        <section class="page-card poetry-page" id="page-22">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 22</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Дар Каъбаву дайр кай ҳамеҷунбид Ҳақ,<br />
+              Онҳо ҳама сангу чӯб бошад мутлақ,<br />
+              Ҳар ҷо дили покест ҳамонҷост Худой,<br />
+              Зеро, ки дил аст Арши аъзам ал -Ҳақ.<br />
+              Мазмуни:Каъбаю дайрда Ҳақ қачон зуҳур этган, уларнинг<br />
+              бари чўпу тошдир. Қаерда кўнгли пок инсон бўлса —Худо<br />
+              ўша ердадир, зеро кўнгил буюк Ҳақнинг Аршидир.<br />
+              ***<br />
+              Имон на зи тарси дўзахаш овардем,<br />
+              Нази майли ба Ҷаннаташ ба ӯ рӯ кардем,<br />
+              Чун ҷазбаи ишқи ӯ шароре афканд,<br />
+              Мо фироқи ишқи ӯ ба дил парвардем.<br />
+              Мазмуни: Дўзах қўрқувидан имон келтирмадик, Жаннат<br />
+              умидида унга юз қаратмадик. Унинг ишқи жазбаси учқун<br />
+              таратди ва биз унинг фироқи доғини кўнгилга жо айладик.</div>
+          </div>
+          <div class="folio">22</div>
+        </section>
+        <section class="page-card poetry-page" id="page-23">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 23</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Умре, ки саробу моҷаро меҷустам,<br />
+              Кай донистам, ки чӣ, чаро меҷустам,<br />
+              Чун оқибатул-дам ҳақиқат во шуд,<br />
+              Маълумам шуд, ки ман маро меҷустам.<br />
+              Мазмуни:Умр бўйи саробу можаро излаб, нимани,<br />
+              нега излаганимни билмабман. Оқибат шу ҳақиқат аён<br />
+              бўлдики, мен ўзимни ўзим излабман.<br />
+              ***<br />
+              Онҳо ки ранги сурхи худ пешвоз кунанд,<br />
+              Ва онро ба рӯйи зиёи Худо кунанд,<br />
+              Онҳо гумон кунанд ки кардаанд пардапӯш,<br />
+              Ғофил аз ин, ки номи варо гули қабо кунанд.<br />
+              Мазмуни: Ўзларининг қизил рангларини кўз-кўз<br />
+              қиладилар, бу ишни Худонинг нурини яшириш учун<br />
+              қилмоқчи бўладилар, улар бизни парда билан ўрадик деб<br />
+              ўйлайдилар,<br />
+              билмайдиларки,<br />
+              буни гулнинг либоси<br />
+              дейдилар.</div>
+          </div>
+          <div class="folio">23</div>
+        </section>
+        <section class="page-card poetry-page" id="page-24">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 24</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй дӯст, чу зулфи худ парешонам дор,<br />
+              Чун абрӯи худ ҳамеша ҳайронам дор,<br />
+              Чун чашмонат ҳамеша кун масту хумор,<br />
+              Чун лаъли лабат ҳамеша сӯзонам дор.<br />
+              ***<br />
+              Пайғамбар гуфт, беҳтар навъи башар,<br />
+              Он аст, ки хайр мерасонад ба дигар,<br />
+              Имрӯз ҳаминқадар кифоя аст магар,<br />
+              Аз кас ба касе нарасад ҳеҷ як шарр.<br />
+              ***<br />
+              Ман зиндагии қалб зи бӯят дорам,<br />
+              Ман сурмаи чашм аз сари кӯят дорам,<br />
+              Ман мурдан агар нахоҳам ин аст сабаб,<br />
+              Ки орзуйи дидани рӯят дорам.<br />
+              ***<br />
+              Эй Бедили пурдон, ту сухандонӣ кун,<br />
+              Шарҳи асрори ишқи Субҳонӣ кун,<br />
+              Бутхонаву Каъбаро баҳамдигар зан,<br />
+              Аз он оташ баҷон фурӯзонӣ кун.</div>
+          </div>
+          <div class="folio">24</div>
+        </section>
+        <section class="page-card poetry-page" id="page-25">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 25</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Гар теғи ҷаҳониён ҷаҳад бар сари ман,<br />
+              Гар чарх занад ба чарх хокистари ман,<br />
+              Гар зоғи аҷал фурӯ барад ахтари ман,<br />
+              Ҳаргиз накашам даст ман аз дилбариман.<br />
+              ***<br />
+              Абдуллоҳ Ансор, ки бувад пири куҳан,<br />
+              Ин нукта бигуфту дод ӯ доди сухан:<br />
+              “Як дафъа агар бигӯяд ӯ бандаи ман,<br />
+              Аз Арш гузар кунад ҳаме хандаи ман”.<br />
+              ***<br />
+              Гар: "Ҳуббул Ватан- гуфт Расул- аз имон”,<br />
+              Кай хок барӣ аз ин муроди эшон,<br />
+              Бар мурғи дил ошён мақоми аълост,<br />
+              Дар ҳазрати Ҳақ, ки он бувад асли макон.<br />
+              ***<br />
+              Чашми масте, ки андар шаҳр бидид,<br />
+              Рӯзе Ҳофиз акнун ба мо расид,<br />
+              З-он рӯз бишӯем з-ҳар чӣ мо даст,<br />
+              Ки маст шудем аз ҷамоли ҷовид.</div>
+          </div>
+          <div class="folio">25</div>
+        </section>
+        <section class="page-card poetry-page" id="page-26">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 26</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй дӯст, зи марг ҷумла тарсонастанд,<br />
+              В-аз рафтани мулку мол ларзонастанд,<br />
+              Гар чашми басирате бадишон бидиҳанд,<br />
+              Донанд, ки беҳуда ҳаросонастанд.<br />
+              ***<br />
+              Чашми сияҳи шӯхнигоҳон фитнаст,<br />
+              Ҳар ки назаре бидид бар он ташнаст,<br />
+              Нодидани он агарчи бошад кӯрӣ,<br />
+              Аз дидан ҳам вале пуроташ синаст.<br />
+              ***<br />
+              Чун хоҳиши Ҳақ шуд, ки шудам маҳбӯс,<br />
+              Дар саҷдае ман задам сад побӯс,<br />
+              Аз ашк девору дараш дур чиндам,<br />
+              Зиндон шуд аз ин чу ҷумла мағзи урус.<br />
+              ***<br />
+              Ҳарчанд, ки ин Русияи хонахароб,<br />
+              Дорад шаб чун рӯз ба моён маҳтоб,<br />
+              Ҳарчанд тани зоҳири ӯ ҳаст сапед,<br />
+              Аз чист ҷони вай ангушти ниқоб.</div>
+          </div>
+          <div class="folio">26</div>
+        </section>
+        <section class="page-card poetry-page" id="page-27">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 27</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Гӯянд: дард хастаро меҳмон аст,<br />
+              Ояд, биравад, ин равиши даврон аст,<br />
+              Ҷуз дарди ман инки чунин мебошад,<br />
+              Дардиман доимию бедармон аст.</div>
+            <div class="verse">***<br />
+              Оина бувад олам, мавҷуди Ҳақ аст,<br />
+              Зеру боло дар миёни варақ аст,<br />
+              Бар ҳар чӣ нигаҳ кунӣ рухи ӯ ёбӣ,<br />
+              Ҳар дона, ки чинӣ ҳама зоҳир як аст.<br />
+              ***<br />
+              Чун оби равон меравад ин умр зи даст,<br />
+              Як дам нашудем аз гули гесӯяш маст,<br />
+              Аз чашмаи чашми мо фиғон меҷӯшад,<br />
+              Дар даҳр ба чанд дард надидем чӣҳаст...<br />
+              ***<br />
+              То чанд саройи мо ҳама пурдуд аст?<br />
+              Ин чеҳраи мо ба чанд гардолуд аст?<br />
+              Гӯянд:замони шодмонӣ зуд аст,<br />
+              Ин зудӣ надонам, чӣ дуре аст?</div>
+          </div>
+          <div class="folio">27</div>
+        </section>
+        <section class="page-card poetry-page" id="page-28">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 28</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эҳсосу шуур лозими идрок аст,<br />
+              Қалби хоке аз он шуда чолок аст,<br />
+              Чун аз инҳо бимонд зоте маҳрум,<br />
+              Пешаш на ҳақиқат, на ҷаҳон пок аст.<br />
+              ***<br />
+              Гар гурба чӣ ихтиёри бозӣ дорад,<br />
+              Нодида ҳанӯз муш ҷӯяд, бидавад,<br />
+              Беҳуда магар ин ҳама ташвиш дар ӯст,<br />
+              Гӯи ки бад-ин таку дави бемақсад.<br />
+              ***<br />
+              Дар даҳр агар бе сару поем чӣ ғам?<br />
+              Ночизу фитодаву фаноем чӣ ғам?<br />
+              Бас дилхуши ин, ки нияти мо хуб аст,<br />
+              Розӣ ба фасоди босафоем чӣ ғам?<br />
+              ***<br />
+              Шабҳойи дароз будаам бедорат,<br />
+              Дар субҳгаҳон нишастаам бечорат,<br />
+              Дарду дармониман ту будӣ- ҳастӣ,<br />
+              Гар зинда куниву гар кушӣ- ман ёрат.</div>
+          </div>
+          <div class="folio">28</div>
+        </section>
+        <section class="page-card poetry-page" id="page-29">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 29</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ин субҳи само чунин барбастаст,<br />
+              Гесӯи сияҳ ҳар сӯйи ошуфтаст,<br />
+              Дишаб ҳама гиря дошт бар чӣ шудаст,<br />
+              Имшаб ӯро магӯ, ки сари мо хастаст.<br />
+              ***<br />
+              Ёре дорам манбаи “Ло ядруку ғайб”,<br />
+              Дар ҳусн ягона асту бе нақшу айб,<br />
+              Чун қурб талаб кунам, гардад аз ман,<br />
+              Чун бигрезам ба ҷовидам бе шакку райб.<br />
+              ***<br />
+              Ё Раб, аҳдат магар фаромӯш шудаст?<br />
+              Ё оташи ғайрати ту хомӯш шудаст?<br />
+              Чун аст, ки файзи худ дареғаш дорӣ?<br />
+              Бингар, ки ҷаҳон чӣ гуна мағшуш шудаст?</div>
+            <div class="verse">***<br />
+              Гӯянд, ки дин ба мардум заҳр аст,<br />
+              Оре, заҳр аст, ишқи Ҳақ як қаҳр аст,<br />
+              Ин як балост ногузири дилу ҷон,<br />
+              Ин нашъаи ҳаёти кас бе баҳр аст.</div>
+          </div>
+          <div class="folio">29</div>
+        </section>
+        <section class="page-card poetry-page" id="page-30">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 30</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Бикшой ту чашму бин, ки олам чун аст?<br />
+              Ҷим шав ба дил нигар, ки одам чун аст?<br />
+              Нодида зоҳираш фаро мегирад,<br />
+              На хуш барад паи мўй ин ғам чун аст?<br />
+              ***<br />
+              Ҳайф аст, ки дида бар канам аз рӯят,<br />
+              Ман аз чӣ намўям чу набӯям мӯят,<br />
+              Ин ҷону дилу зиндагӣ баҳри чӣ аст,<br />
+              Гар бе ту зи бад набошад андар кӯят.<br />
+              ***<br />
+              Хуршед зи пушти панҷара тобон аст,<br />
+              Сар то сари офоқ ҳама рахшон аст,<br />
+              Ман дар бандам, макони ман таҳхона,<br />
+              Торик бувад -ҳар тарафам зиндон аст.<br />
+              ***<br />
+              Эй, дилбари хуб, ҷони ман қурбонат,<br />
+              Хоҳам, ки шавам як дамаке меҳмонат,<br />
+              Рӯйи ту бибӯсаму кашам оғӯшат,<br />
+              Рухсат бидиҳӣмагар ба ин дарбонат?</div>
+          </div>
+          <div class="folio">30</div>
+        </section>
+        <section class="page-card poetry-page" id="page-31">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 31</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй бехабарон, чашм кушоед ба дӯст,<br />
+              Он дӯст бувад, ки дар шумо мағзу пӯст,<br />
+              Дар пардаи коинот ӯ ҳаст аён,<br />
+              Ӯро чу бидид зиндагонӣ дар ӯст.<br />
+              ***<br />
+              Гӯянд:Худо несту як даҳре ҳаст,<br />
+              Зеро, ки бидидам дар он ҳар чӣ ҳаст,<br />
+              Гӯям, ки пас ин Арзу Само чист асир,<br />
+              Дар даҳр агар нест, бадиҳо зи чӣ ҳаст?<br />
+              ***<br />
+              Хайём рубоиёти ширин гуфта-ст,<br />
+              Кӣ беҳтар аз он, ки ӯ дур суфта-ст,<br />
+              Ҳар чанд навои ноумедӣ дорад,<br />
+              Бо ин ҳама табъи кас аз он шукуфта-ст.<br />
+              ***<br />
+              Эй дарвеш, кашида ба тан ҷанда,<br />
+              Бо пўтаву кулоҳи худ нозанда,<br />
+              Аз нури Худо гар нашавӣ тобанда,<br />
+              Ин шаклу шамоили ту бошад ханда.</div>
+          </div>
+          <div class="folio">31</div>
+        </section>
+        <section class="page-card poetry-page" id="page-32">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 32</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Сарам сапед шуду дилам сияҳ монд маро,<br />
+              Гузашт умру ҷигар пур зи оҳ монд маро,<br />
+              Фалак даме ба муроди дил асир нагашт,<br />
+              Дарун банд, ду чашмон бар оҳ монд маро.<br />
+              ***<br />
+              Эй парданишин, зи парда берун баро,<br />
+              Афшон ту зи худ ғубори ин “чун”у “чаро?”<br />
+              Бигзор ба қонуни муҳаббат дилу ҷон,<br />
+              Онгоҳ ба хонаи Худованд даро.<br />
+              ***<br />
+              Сад ҳайф, дили нигориман сангин аст,<br />
+              Ин аст, ки хотирам чунин ғамгин аст,<br />
+              Ҳар дам хоҳад, ки нав банав ранҷ кашам,<br />
+              Ин чист, магар ҷавр варо ойин аст?<br />
+              ***<br />
+              Имрӯз, ки боз рӯзи Наврӯз омад,<br />
+              Баҳман бигузашт, баҳори фирӯз омад,<br />
+              Сад ранг гул аз ҳар тараф чеҳра кушод,<br />
+              Хуш гашт замону равшани рӯз омад.</div>
+          </div>
+          <div class="folio">32</div>
+        </section>
+        <section class="page-card poetry-page" id="page-33">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 33</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй ҳоҷи, роҳи Каъба ғафлат то чанд?<br />
+              То чанд, ба хона бастагиат то чанд?<br />
+              Бар соҳиби хона рӯй бояд кардан,<br />
+              Бар санги сиёҳ ин зиёрат то чанд?<br />
+              ***<br />
+              Абрӯи ту теғи дофеъи ҳар ғам шуд,<br />
+              Мижгони ту посбони чашми нам шуд,<br />
+              Як зулфи ту печиду гирифт аз дилу ҷон,<br />
+              Зулфи дигарат мушки Масеҳодам шуд.<br />
+              ***<br />
+              Ахтар, ки дар осмон дурахшон гардад,<br />
+              Маҳтоб, ки ҳар шаб пурафшон гардад,<br />
+              Сайру гашти ҷаҳон фараҳбахш бувад,<br />
+              Ҳар ғам, ки бадил бувад, парешон гардад.<br />
+              ***<br />
+              Май сиҳҳати одам бибарад, ҳуш доред,<br />
+              Май дил ба харобӣ бибарад, ҳуш доред.<br />
+              Аз май умри касон бигардад кӯтаҳ,<br />
+              Мастӣ накунед, гар шумо ҳуш доред.</div>
+          </div>
+          <div class="folio">33</div>
+        </section>
+        <section class="page-card poetry-page" id="page-34">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 34</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ҳар ғунча, ки сар кашид, онро бикананд,<br />
+              Мурғе, ки ба нағма шуд, қафасбанд кунанд,<br />
+              Ҳар мева, ки баст шира онро бибаранд,<br />
+              Марде, ки камол ёфт, гардан бизананд.<br />
+              ***<br />
+              Чун партави офтоб бар гул бирасид,<br />
+              Ошуфта шуду хеш тайи барг кашид,<br />
+              Чун аз бўсаи дигараш ба зери лаби худ,<br />
+              Чизе гуфт, зи нав ба барге печид.<br />
+              ***<br />
+              Ин субҳ чӣ атрест сабо меорад,<br />
+              Ҳудҳуд магар аз сўи Сабо меорад,<br />
+              Билқис магар турраи худ боз кушод,<br />
+              Ки накҳат аз он чоки қабо меорад.<br />
+              ***<br />
+              Хуршед зи абр бар сарам меболид,<br />
+              Гуфтам, ки: “Бузурги даҳр, дар чӣ ҳолед?”<br />
+              Гуфто: “Як дам фароғате нест маро,<br />
+              Ман ҳайронам, шумо чаро менолед?”</div>
+          </div>
+          <div class="folio">34</div>
+        </section>
+        <section class="page-card poetry-page" id="page-35">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 35</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Май заҳр ба қалбу баданат андозад,<br />
+              Май рангу рухатро дигаргун созад,<br />
+              Ҳар майзада бошад асабонӣ, бадхулқ,<br />
+              Сад лаънат хонд, бо ин дар сар зад.<br />
+              ***<br />
+              Онҳо, ки хароби оби ангур шуданд,<br />
+              Бар нашъаи он шефта муздур шуданд,<br />
+              Монданд ба дур аз мақомоти баланд,<br />
+              Аз пастии фитрат зи Худо дур шуданд.<br />
+              ***<br />
+              Ман об шудам ба ёди ту, ай дилбар,<br />
+              Дар ин савдо ба бод додам дилу ҷон,<br />
+              Дар сина з-дард ҳол дуду оташ,<br />
+              З-оянда маҷҳул ба сар хокистар.<br />
+              ***<br />
+              Хайём гуфт: “Ҳамчунон нест хабар,<br />
+              Бас, аз чӣ кунанд боз чунин ҳукми дигар”.<br />
+              "Оҳи саҳарӣ зи синаи хамморе<br />
+              Аз нолаи Бӯсаиду Адҳам беҳтар".</div>
+          </div>
+          <div class="folio">35</div>
+        </section>
+        <section class="page-card poetry-page" id="page-36">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 36</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Омад чу Халил, ки ӯ фиканданд ба нор,<br />
+              Исо, ки расид даркашиданд ба дор,<br />
+              Аҳмад бигрехт аз шадидон ба ғор,<br />
+              Будаст ҳамеша бо Худо ин рафтор.<br />
+              ***<br />
+              Як рўз ба чойхонаи "Шарбатдор",<br />
+              Хўрдем ду-се тан шуда шаҳди хушбор,<br />
+              Андар баъдаш яке аз онҳо бифрўхт,<br />
+              Чун Юсуфи Мисриам ба гурги хунхор.<br />
+              ***<br />
+              Ёрон, қурбони ҳаҷри ёрам ҳама умр,<br />
+              Бо чашми пуробу дилфигорам ҳама умр,<br />
+              Дерест, ки ваъдаи висол додааст,<br />
+              Ҳайҳот, ҳанӯз тору морам ҳама умр.<br />
+              ***<br />
+              Таърих бихону лек эй ҷон,ҳуш дор,<br />
+              Ки дар ту нагирад асабият зинҳор,<br />
+              Бо фикри қавию қалби восеъ бингар,<br />
+              В-арна дилу ҷони ту бипечад чу мор.</div>
+          </div>
+          <div class="folio">36</div>
+        </section>
+        <section class="page-card poetry-page" id="page-37">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 37</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Гул бошад ин, ки дар чаман фасли баҳор,<br />
+              Лабханд занад, атр дамад масту хумор,<br />
+              Булбул бошад, ки нашъа аз он бибарад,<br />
+              Чаҳ-чаҳ занаду рақс кунад маҷнунвор.<br />
+              ***<br />
+              Рафтем ба хоби сахт мо, эй бедор,<br />
+              Кардем гузар чу маст мо, эй ҳушёр,<br />
+              Ҷустем чӣ буд баланд дар ин айвон,<br />
+              Охир афтодем дар ин хонаи тор.<br />
+              ***<br />
+              Чун рӯи Ҳақ аст сӯи ман оинадор,<br />
+              Чун чашми Ҳақ аст дар дилиман бедор,<br />
+              Айб аст, ки ман ба сӯи ӯ нозам рӯй,<br />
+              Ҳайф аст, набошамат ба ӯ дидаканор.<br />
+              ***<br />
+              Эй қалби харидаи зари асл фурӯш,<br />
+              Дунё ҳама бор аст, бияндоз зи дӯш,<br />
+              Ту умр фурӯшиву, надонам чӣ харӣ,<br />
+              Медор ту гӯшу ҳуш бар бонги суруш.</div>
+          </div>
+          <div class="folio">37</div>
+        </section>
+        <section class="page-card poetry-page" id="page-38">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 38</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              То рӯи ту дид моҳу шуд ҳола ба дӯш,<br />
+              Лаъли ту бидид лола шуд ҷола ба дӯш,<br />
+              Ҷисми ту гузашт сӯхт ҳар ҷо,ки дил аст,<br />
+              Ҳар сина зи мижгони ту паргола ба дӯш.<br />
+              ***<br />
+              Бедор шуда-ст қалбиман аз назараш,<br />
+              Ҳушёр шуда-ст ҷониман аз шарараш,<br />
+              Дар ин шаби торик на хоболуда,<br />
+              В-арна чӣ тавонист, ки ёбад асараш.<br />
+              ***<br />
+              Аттор, куҷои бикшо ҳуққаи хеш,<br />
+              Мепош ту атри маънавӣ бар дили реш,<br />
+              Шояд, ки ба хишт сар ниҳад, ҷон сипарад,<br />
+              Аз аҳли тасарруф бишавад ин дарвеш.</div>
+          </div>
+          <div class="folio">38</div>
+        </section>
+        <section class="page-card poetry-page" id="page-39">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 39</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Эй соқӣ, зи оби зиндагӣ ҷоме каш,<br />
+              То гарм шавад тани ман аз оташ,<br />
+              Ин лаҳза харобаму забун аҳволам,<br />
+              Мастам кун аз бодаи софи беғаш.<br />
+              ***<br />
+              Дар кӯи ту, эй муғбачаи бодафурӯш,<br />
+              Ҳастем чу кокулониту ҳалқа ба гӯш,<br />
+              Як бӯса бо лаби сурхат бифрӯш,<br />
+              Боре чӣ шавад ба мо диҳӣ як оғӯш.<br />
+              ***<br />
+              Эй боди сабо, чу бигзарӣ бар Шероз,<br />
+              Бар турбати Ҳофиз тавофе месоз,<br />
+              Зан бўса ба он хок ту аз ҷониби ман,<br />
+              Рӯй мемолу ба хотири ман пардоз.<br />
+              ***<br />
+              Одам, ки дар ин хароба омад чу шамъ,<br />
+              Андар бадаш мурдааш омад чу шамъ,<br />
+              Ҳам хуну ҳам одамӣ бари дар зулмот,<br />
+              Гар миншиниди худ он шаби чун шамъ.</div>
+          </div>
+          <div class="folio">39</div>
+        </section>
+        <section class="page-card poetry-page" id="page-40">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 40</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Баргӯй, Фузулӣ, ки кай бошад ориф,<br />
+              Фориғ зи ҳама ёки бувад ӯ воқиф,<br />
+              Онро, ки раҳи ишқ бувад ҷавлонгоҳ,<br />
+              Ӯ нашносад ба ҷуз Худо як мавқуф.<br />
+              ***<br />
+              Кӯҳсор зи офтоб бардошт аёғ,<br />
+              Дар дидаи шамъ шугуфт аз ин доғ,<br />
+              Баргу гулу ғунча нӯш кард зи нав,<br />
+              Дар рақс даромаданд чун нури чароғ.<br />
+              ***<br />
+              Эй офтобу маҳу дигар ахтарони пок,<br />
+              Рез ба як сара ба сарам нури тобнок,<br />
+              То ин шаби сияҳ, ки печида ҷони ман,<br />
+              Чун пардаҳои шом шавад чок-чок-чок.<br />
+              ***<br />
+              Эй шамъи рухат равшании маҳфили ишқ,<br />
+              В-эй гармии меҳри ту мадори дили ман,<br />
+              Хоҳам, ки ба пеши пойи покат мирам,<br />
+              Эй гул, назаре фикан ба ин бисмили ишқ.</div>
+          </div>
+          <div class="folio">40</div>
+        </section>
+        <section class="page-card poetry-page" id="page-41">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 41</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ибн Сино, бикаш шаробе, ки ба Ҳақ,<br />
+              Баҳри доно бувад ин ҳалолу пок,<br />
+              То ин дили бедори ман аз файзи дамаш<br />
+              Гардад ба Ҳақу ҳақиқат кулли мутлақ.<br />
+              ***<br />
+              Эй тарҳкунандаи ҳазорон афлок,<br />
+              Эй нақшзананда бар рухи обу хок,<br />
+              Аз ту хезад зи хоки тира сабза,<br />
+              Аз ту гардад, дилу сина равшану пок.<br />
+              ***<br />
+              В-эй партави боргоҳи поки лӣ ва лок,<br />
+              В-эй гулбуни гулшани биҳишти афлок,<br />
+              Дар даври ту, дар ишқи ту афтода ба хок,<br />
+              Дар тобу табем синаву дил сад чок.<br />
+              ***<br />
+              Эй турки Самарқандии ҳинди хату хол,<br />
+              В –аз Ҳофизи Шерозии мо бурда маҷол,<br />
+              Як дафъа зи ҷўи Мўлиёнат меор,<br />
+              То об шавад кўҳи яху барфи Шимол.</div>
+          </div>
+          <div class="folio">41</div>
+        </section>
+        <section class="page-card poetry-page" id="page-42">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 42</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Бастам камари парастиши ҳусну ҷамол,<br />
+              Хоҳам бибарам ба ин ҷиҳат раҳ ба камол,<br />
+              Роҳест пур аз завқу эй бас, душвор,<br />
+              Гардад, оё насиби ман субҳи висол.<br />
+              ***<br />
+              "Аз қаъри гули сияҳ то авҷи Зуҳал,<br />
+              Кардам ҳама мушкилоти гетиро ҳал"1.<br />
+              Дар парда ниҳон падид як ҳайкал,<br />
+              Дар бар нагирифта монд он рӯҳи аҷал.<br />
+              ***<br />
+              Чандест, ки гум шудему дур афтодем,<br />
+              Аз хидмати дӯстони даврони қадим,<br />
+              Оё шавад он дам, ки ба дидор расем,<br />
+              Гирему мулоқот кунему хандем.<br />
+              ***<br />
+              Дар ғамкадаи хароб мо ғизое ҳастем,<br />
+              Дар гӯшаи тангу тор як дарвешем,<br />
+              Як дафъа ба гӯри танг фавқ гаштем,<br />
+              Аз гӯру лаҳад дигар куҷо андешем.</div>
+            <p>Абу Али Ибн Сино байти</p>
+          </div>
+          <div class="folio">42</div>
+        </section>
+        <section class="page-card poetry-page" id="page-43">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 43</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ман ҳалқа ба гӯши шаҳриёре ҳастам,<br />
+              Зуннор ба гардани нигоре ҳастам,<br />
+              Афтодаву сархушу фигоре ҳастам,<br />
+              Ҳарчанд, ки ҳастам, бари ёре ҳастам.<br />
+              ***<br />
+              Доранда чӣ тавр яке бедорат ҳастам,<br />
+              Гоҳе ба сипеҳр саркашам гар пастам,<br />
+              Гаҳ аз олами фироқ пажмурдаву зор,<br />
+              Гоҳе зи навиди илтифоташ мастам.<br />
+              ***<br />
+              Ид аст имрӯзу мо ба зиндон астем,<br />
+              Шод аст ҷаҳону мо ҳаросон астем,<br />
+              Ёрон, дили худро ба Худо рост кунед,<br />
+              Шояд, ки кушойиш шавад, мусулмон астем.<br />
+              ***<br />
+              Ман рӯйи туро рӯҳи равонам донам,<br />
+              Ман мӯйи туро риштаи ҷонам донам,<br />
+              Абрӯи ту манбаи ҳаёти дилам аст,<br />
+              Ду чашми туро ҳар ду ҷаҳонам донам.</div>
+          </div>
+          <div class="folio">43</div>
+        </section>
+        <section class="page-card poetry-page" id="page-44">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 44</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ман баҳри уруҷи осмон омадаам,<br />
+              Ман шефтаи нигори ҷон омадаам,<br />
+              Эй ғул, маро ба пастӣ ту макаш,<br />
+              Ман баҳри шикори ломакон омадаам.<br />
+              ***<br />
+              Бар хок зананд -авҷи моҳӣ гирам,<br />
+              Дар об кунанд -тахти шоҳӣ гирам,<br />
+              Оташ бизананд -рахти зар пиндорам,<br />
+              Барбод кунанд -каҷкулоҳӣ гирам.<br />
+              ***<br />
+              Ман хурдтарини нуқтаи махлуқот ҳастам,<br />
+              Ман пасттарини пояи фитрат ҳастам,<br />
+              Бувад чу набудаму вале бо ҳама ин,<br />
+              Як ламъа зи партави Ҳақиқат ҳастам.<br />
+              ***<br />
+              Якчанд гуноҳкор дар танги вогун,<br />
+              Маҳбус будем дар сафар дар ҳомун,<br />
+              Ғалтида ба рӯй ба хас ҳамчун ҳайвон,<br />
+              Аз бехобиву хастагӣ зору забун.</div>
+          </div>
+          <div class="folio">44</div>
+        </section>
+        <section class="page-card poetry-page" id="page-45">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 45</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Чун дӯст ҳамедошт маро дӯстиман,<br />
+              Душман шуд аз ин сабаб маро ҳар душман,<br />
+              Лекин аз дӯст ман он кандам, ки ба ман,<br />
+              Сад душманам он накард бо макру фан.</div>
+            <div class="verse">***<br />
+              Аз рўза шудан ғараз бувад кам хӯрдан,<br />
+              Гар кам нахӯрӣ чӣ бошад ин рӯза шудан,<br />
+              Гар худдорӣ зи бешхӯрӣмакунӣ,<br />
+              Кай хуни дил касб кунӣ, эй кӯдан?<br />
+              ***<br />
+              Ман аз дунёт кандаам модарҷон,<br />
+              Рӯ сӯйи худат кардаам модарҷон,<br />
+              Ҳарчанд, ки дар шумор бас хораму зор,<br />
+              Ту бохтӣ магӯ, ки бурдаам, модарҷон.<br />
+              ***<br />
+              Эй парданишин, дилбари бегонаиман,<br />
+              В-эй маҳрами шому саҳари хонаиман,<br />
+              Эй боиси асбоби парешонииман,<br />
+              Рӯят бикушо, биё ба кошонаиман.</div>
+          </div>
+          <div class="folio">45</div>
+        </section>
+        <section class="page-card poetry-page" id="page-46">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 46</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Имрӯз зи барфи нав ҷаҳон шуд равшан,<br />
+              Дар зиндонему дил зи файзаш гулшан,<br />
+              Ёрони дунё, қабои симин пӯшед,<br />
+              Ки дур кунад бахт зи мо ин ҷавшан.<br />
+              ***<br />
+              Бисёр гузаштам зи ту, эй Зарафшон,<br />
+              Оби ту ҳамеша бар дилам зар афшон.<br />
+              Ин дафъа асираму дилам пур зи ғам,<br />
+              Аз софии синаат ба жонам афшон.<br />
+              ***<br />
+              Ёрон, рухи ёр ёдам омад аз нав,<br />
+              Абрӯйи нигор ёдам омад аз нав,<br />
+              Чандест, ки орӣ шуда будам дар ҳаҷр,<br />
+              Чашмони хумор ёдам омад аз нав.<br />
+              ***<br />
+              Бандем ба зулфи ёр печ андар печ,<br />
+              Моро бошад ҷудоӣ аз он мӯ ҳеч,<br />
+              Тору пуд аст ӯба мо зеру бар,<br />
+              Ин аст, ки беҳуда бигӯянд мапеч.</div>
+          </div>
+          <div class="folio">46</div>
+        </section>
+        <section class="page-card poetry-page" id="page-47">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 47</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Гӯянд, ки дар дасти кӣ ҳастӣ, донӣ,<br />
+              Ё дар сургун, ё ки дар зиндонӣ,<br />
+              Ё ҷон бахшем, ё бигирем онро,<br />
+              Ба хӯе созем, чӣ донӣ, хуш меронӣ.<br />
+              ***<br />
+              Ҳамшира, чаро нома маро нанвисӣ,<br />
+              Корат бисёр бувад, чарх магар мересӣ,<br />
+              Гаштанӣ ба худпарасти сархам гардишӣ,<br />
+              Хомӯш нишаста табақ мелесӣ.<br />
+              ***<br />
+              Эй дӯст, чаро душманӣ изҳор кунӣ,<br />
+              Ҷону дили мо ба неш афгор кунӣ,<br />
+              Гӯё, ки зи дӯстӣ чунин месозӣ,<br />
+              Чӣ арз кунам, маро гунаҳкор кунӣ.</div>
+            <div class="verse">***<br />
+              Ё Раб, ҷонам ба ғайри ту мойил не,<br />
+              Ғайр аз чашме миёни мо ҳойил не,<br />
+              Донем ба мо ёр чунин наздик аст,<br />
+              Ҳарчанд, ки ағёр ба ин қойил не.</div>
+          </div>
+          <div class="folio">47</div>
+        </section>
+        <section class="page-card poetry-page" id="page-48">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 48</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ман ташнаи дидори туам, ай соқӣ,<br />
+              Ман хаставу бемори туам, ай соқӣ,<br />
+              Аз зикри ту ҳаргиз нашавад сер дилам,<br />
+              Ман гушнаву ҳам зори туам, ай соқӣ.<br />
+              ***<br />
+              Эй лола хазон зада чӣ зуд рехтӣ,<br />
+              Рӯзе ду ҷилва кардӣ фардо ки сӯхтӣ,<br />
+              Ҳар барги ту ба дӯш шамол бидоду рафт,<br />
+              Чӣ дидӣ, шунидӣ, ҳастӣ ё бехтӣ?!<br />
+              ***<br />
+              Эй чашми сиёҳ қадду бастат,<br />
+              Хоҳам бикашам ҷоми зар аз дастат,<br />
+              Аз як нигаҳат зинда шудам, дил додам,<br />
+              Падруд макун чунин бидорам мастат.<br />
+              ***<br />
+              Болотар дасте нест ғайр аз дастат,<br />
+              Зеру бар ҳар чӣ ҳаст бошад пастат,<br />
+              Кас нест ба олам ва-гар аз хурду бузург,<br />
+              Ҳастии ҳама нуҳуфта андар ҳастат.</div>
+          </div>
+          <div class="folio">48</div>
+        </section>
+        <section class="page-card poetry-page" id="page-49">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 49</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Рӯзе чанд аст дилам шарарбор шуда аст,<br />
+              Ин дидаи хушк бас гуҳарбор шуда аст,<br />
+              Месӯзаму оҳ мекашам, мегӯям:<br />
+              - Ин хонаи ҷон сарочаи ёр шуда аст.<br />
+              ***<br />
+              Бас танг шуд ин замон ба мо ин даврон,<br />
+              Зиндон шуд осмон нисбат ба замин,<br />
+              Зеро, ки ба ҳар тараф на ғайр аз душман,<br />
+              Ҷуз туршии чеҳра на дигар таъмаи имон.<br />
+              ***<br />
+              Гар теғи ҳабиб мезанад гардани ман,<br />
+              Аз хуни ман ин замин шавад гулшани ман,<br />
+              Гар дилбари ман ниҳад қадам бар сари ман,<br />
+              Бар фарқи фалак ниҳад қадам тутани ман.<br />
+              ***<br />
+              Сар кард з-дур даст оҳанги камон,<br />
+              Бар гардун рафт нолаву шӯру фиғон,<br />
+              Ҳар сӯзу гудозе, ки дар ӯ мепечад,<br />
+              Ҷоне бидамад ба тан, баровард аз ҷон.</div>
+          </div>
+          <div class="folio">49</div>
+        </section>
+        <section class="page-card poetry-page" id="page-50">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 50</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Доранда чӣ тур барорад ҳастам,<br />
+              Гоҳе ба сипеҳр саркашам, мастам,<br />
+              Ки аз олами фироқ паҷмурдаву зор,<br />
+              Гоҳе з-навиди илтифоташ мастам.<br />
+              ***<br />
+              Ҳар гоҳ ки аз дур навое шунавам,<br />
+              Рӯйи ту ба ёд ояду сӯзад з-навам,<br />
+              Кай бошад бӯса з–поят гирам,<br />
+              Ман маст шавам, аз ту худ биравам.<br />
+              ***<br />
+              Аз омадани баҳор олам шуд маст,<br />
+              Ҷунбид дару дашт чӣ болову паст,<br />
+              Мурғони чаман ба чаҳ-чаҳу бӯсо-бӯс,<br />
+              Рақсида гулу лола паймона ба даст.<br />
+              ***<br />
+              Ман куштаи абрӯи туам, ай соқӣ,<br />
+              Ошуфтаи гесуӣ туам, ай соқӣ,<br />
+              Савдозадаи кӯи туам, ай соқӣ,<br />
+              Ман маст ба ин рӯйи туам, ай соқӣ.<br />
+              ***<br />
+              Бигзор сафеду нест гардад мӯям,<br />
+              Ман аз пири наноламу на мӯям,<br />
+              Як орзуи дили ман ин бошад, ки<br />
+              Бар маҳзари Ҳақ сияҳ нагардад рӯям.</div>
+          </div>
+          <div class="folio">50</div>
+        </section>
+        <section class="page-card poetry-page" id="page-51">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 51</div>
+          <div class="page-inner">
+            <div class="verse">***<br />
+              Ман дар талаби рӯи накӯ афтодам,<br />
+              Ноёфта солҳо ба рӯи мӯ афтодам,<br />
+              Ҷонам, ки ба лаб расид аз кокули ӯ,<br />
+              Атре бирасид маст аз ӯ афтодам.<br />
+              ***<br />
+              Торикии шаб зулфи туро ба ёд овард,<br />
+              Тобонии маҳрӯи ту дар дил парвард,<br />
+              Рахшонии ситора зи чашмат бигуфт:<br />
+              - Сурхии шафақ ранги лабат достон кард.<br />
+              ***<br />
+              Бастам камари парастиши ҳусну ҷамол,<br />
+              Хоҳам бибарам ба ин ҷиҳат раҳ ба камол,<br />
+              Роҳест пур аз завқ, вале бас душвор,<br />
+              Гардад оё насиби ман субҳи висол.<br />
+              ***<br />
+              Бар моҳ нигаҳ кунам туро ёд кунам,<br />
+              Бар худ нигарам васфи ту бунёд кунам,<br />
+              Ҳусне ки дилам ба хеш тасхир кунам,<br />
+              Бар он нигарам сӯи ту фарёд кунам.<br />
+              ***<br />
+              Ман шефтаи мушкини яке гисӯям,<br />
+              Дар орзуи ҳавои он сияҳмӯям,<br />
+              Ҳар хате ки хонам ба хеш мегӯям,<br />
+              Кай бошад сояаш фитад бар рӯям.</div>
+            <p>***</p>
+          </div>
+          <div class="folio">51</div>
+        </section>
+        <section class="page-card poetry-page" id="page-52">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 52</div>
+          <div class="page-inner">
+            <div class="verse">Эй сикли Офтоб шамъи шабтоб,<br />
+              Аз рӯи ҷамоли хеш бардор ниқоб,<br />
+              То хоки сиёҳи мо шавад пурмаҳтоб,<br />
+              То мо бадар оемаз ин мавҷи шароб.<br />
+              ***<br />
+              Маҳтоб зи абр бар ман имшаб нигарист,<br />
+              Гуфтам: дерест надидамат пур боист,<br />
+              Гуфто: ба куҷост ҳолу қадраш дар ман<br />
+              То фарқ кунам ин ки ману мо ки ӯ чист?<br />
+              ***<br />
+              Дар мағзи замину санг бингар дур аст,<br />
+              Беруни ҷаҳон ҳама шиновари нур аст,<br />
+              Аз нур бувад ҳаёту бунёди мо,<br />
+              Рӯ ор ба нур, ки ҳастии мо нур аст.<br />
+              ***<br />
+              Аз орзуйи ҳавас ба дил сад доғ,<br />
+              Фикри ту вазиру дил аз он ёфт фароғ,<br />
+              Торикию танги дилу ҷонам рафт,<br />
+              То партави рӯят ба дил афрӯхт чароғ.<br />
+              ***<br />
+              Наврӯз шуду сабза дамид аз дару дашт,<br />
+              Мурғони чаман ба чаҳ-чаҳу дар гулшан,<br />
+              Чун гул бишукуфт дар саропои ҷаҳон,<br />
+              Рӯӣ мардум шугуфт мисли гулгашт.</div>
+          </div>
+          <div class="folio">52</div>
+        </section>
+        <section class="page-card gallery-page" id="page-53">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 53</div>
+          <div class="page-inner">
+            <div class="chapter-head">
+              <h2>Вадуд Маҳмуд рубоийлари матнидан фотонусха намуналари</h2>
+            </div>
+            <div class="placeholder-grid">
+              <div class="placeholder-box">54-сахифа фотонусха ўрни</div>
+              <div class="placeholder-box">55-сахифа фотонусха ўрни</div>
+              <div class="placeholder-box">56-сахифа фотонусха ўрни</div>
+              <div class="placeholder-box">57-сахифа фотонусха ўрни</div>
+            </div>
+          </div>
+        </section>
+        <section class="page-card gallery-page" id="page-54">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 54</div>
+          <div class="page-inner">
+            <div class="placeholder-page">Фотонусха саҳифаси — 54</div>
+          </div>
+          <div class="folio">54</div>
+        </section>
+        <section class="page-card gallery-page" id="page-55">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 55</div>
+          <div class="page-inner">
+            <div class="placeholder-page">Фотонусха саҳифаси — 55</div>
+          </div>
+          <div class="folio">55</div>
+        </section>
+        <section class="page-card gallery-page" id="page-56">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 56</div>
+          <div class="page-inner">
+            <div class="placeholder-page">Фотонусха саҳифаси — 56</div>
+          </div>
+          <div class="folio">56</div>
+        </section>
+        <section class="page-card gallery-page" id="page-57">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 57</div>
+          <div class="page-inner">
+            <div class="placeholder-page">Фотонусха саҳифаси — 57</div>
+          </div>
+          <div class="folio">57</div>
+        </section>
+        <section class="page-card prose-page" id="page-58">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 58</div>
+  <div class="page-inner">
+    <div class="chapter-head">
+      <div class="kicker">Хотира</div>
+      <h2>ИЛМУ МАЪРИФАТ ТАЖАССУМИ</h2>
+    </div>
+    <div class="prose">
+      <p>Ўзбек жадид адабиёти вакилларидан бири Вадуд Маҳмуд шўро ҳукумати томонидан тазйиқларга учраб, умрининг деярли 20 йилини сургун ва қамоқда ўтказгани маълум. Адиб 1929 йил қамоққа олиниб, 1930–1931 йиллар оралиғида Тошкент қамоқхонасида ҳам сақланган.</p>
+
+      <p>Шу вақтда у йирик уламо ва сиёсий арбоб Носирхон Тўра Камолхон Тўраев билан битта камерада бўлган. Вадуд Маҳмуд Носирхон Тўра Камолхон Тўраевнинг сўнгги кунларига гувоҳ бўлган ва бу аччиқ хотираларини кейинчалик “Девмард” номи билан қоғозга туширган.</p>
+
+      <p>Мазкур хотиралар Вадуд Маҳмуднинг ўғли Нажод Маҳмудий ва Бахтиёр Абдураҳим ҳамда Муҳаммадшариф Рустамзодалар томонидан айрим қисқартиришлар билан табдил қилиниб, “Маърифати омӯзгор” журналининг 2018 ноябрь сонида эълон қилинган эди. Носирхон Тўра Камолхон Тўраев ҳақида ёзилган форс-тожик тилидаги мазкур хотиралардан ўзбек китобхонлари ҳам баҳраманд бўлишларини истадик.</p>
+
+      <p>Чунки азиз умрини Ватан ва халқ равнақига бағишлаган бу улуғ инсон ҳаётининг охирги кунларини билиш, у киши ҳақида кенгроқ тасаввурга эга бўлиш ҳар биримизнинг инсоний бурчимиздир.</p>
+
+      <p>...Кўп вақт ўтмай эшик очилди. Бир одамни киритишди. Эски нарсаларини менинг тўғримдаги каравотга ташлади, ёйди ва чиқиб ғамгин ҳолда ўтирди. Ташқи қиёфасидан элликлардан ошган кўринарди. Йирик жуссали – бўйлари баланд, елкалари кенг, калтасоқол, соқолларига оқ оралаган, юзи кенг бўлиб, кўзлари катта-катта, қошлари камонсимон эгилган. Бошида чиркин чуст дўппи, устида пахтали жома, у ҳам албатта кир, оёғида махси-калиш.</p>
+    </div>
+  </div>
+  <div class="folio">58</div>
+</section>
+
+<section class="page-card prose-page" id="page-59">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 59</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Салом бердим. Саломимга алик олдими-йўқми, аниқ бўлмади, чунки мен томонга қарамасди. Фақат боши билан саломга жавоб ишорасини берди, холос. Бутунлай фикру хаёли билан банд эди. Мен бу кишини аввал кўрмаганим учун танимадим.</p>
+
+      <p>– Сувингиз борми? – сўради у.</p>
+
+      <p>Бир литрдан кўпроқ сув кетадиган оқ чойнак менинг доимий ҳамроҳим эди. Бир куни яккахонали камера дарчасидан сув олаётганимда тушиб пачоқ бўлган, шуни кўрсатиб:</p>
+
+      <p>– Мана, – дедим.</p>
+
+      <p>Бориб озроқ ичди ва қолганига таҳорат олди, яъни юз-қўлларини ювди. Тирноқлари ўсиб кетган, анчадан бери олинмаган, пичоғи йўқлиги маълум, чунки пичоқ қурол ҳисобланади. Бу ер эса қамоқхона, бу сингари ўткир-кесувчи нарсаларни олиб юриш тақиқланган. “Душман” қўлига қурол бериб бўлмайди...</p>
+
+      <p>Таҳорат олаётганида, намоз ўқиётганида эътибор бериб кузатдим, ҳатти-ҳаракатидан илм аҳлидан экани кўриниб турибди. Кошки яхши одам бўлса эди, – ўйладим мен. Узоқ вақтдан бери ҳеч ким билан гаплашмай ёлғизлик азобини тортардим. Шу сабаб бу киши билан ҳамсуҳбат бўлишни жуда хоҳлардим. Маърифатли киши бўлса эди-ю, суҳбатлашиб чанқоғимни қондирсам, – дердим.</p>
+
+      <p>Шом ёки хуфтон намозини ёки ҳар иккисини бирдан адо этиб бўлгач, яна ўзининг кўрпачасига бориб юзини мен томонга қилиб ўтирди. Лекин илтифотсиз – менга эътибор қилмас, ўзи билан ўзи овора. Мен бўлсам сабрсизлик билан гаплашишни, кимлигини ва қандай одамлигини билишни истардим. У парвосиз, юзи ва туришидан суҳбатлашиш истаги йўқлиги кўриниб турибди. Кейинчалик ўзи бу ҳақда: “Бундай жойларга гап олиш учун жосусларни киритишади – деб кўп эшитардим. Сизни кўриб шулардансиз деб ўйладиму: яна қандай балога йўлиқдим, – деб хавотирга тушдим”, – деганди.</p>
+    </div>
+  </div>
+  <div class="folio">59</div>
+</section>
+
+<section class="page-card prose-page" id="page-60">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 60</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Бу одам кўринишидан фарғоналикларга ўхшарди.</p>
+
+      <p>– Ўзлари қаердан бўладилар? – туркийда сўрадим.</p>
+
+      <p>– Фарғонадан! – туркийда жавоб берди у.</p>
+
+      <p>Гапириш оҳангидан фарғоналик экани билиниб турар, қиёфаси ҳам ўша ерлик деҳқонларга ўхшарди. Икки-уч оғиз наридан-бери гаплашишу расмий сўрашишлардан кейин ўзбек эмас, ўша юртнинг тожикларидан экани маълум бўлди.</p>
+
+      <p>Қадимдан Ўзбекистон ҳудудига кирувчи Фарғона водийсида тожиклар кўп. Аслида бу ҳудуд тожиклар яшайдиган жой. Ҳозирда ҳам тожикзабон қишлоқ ва шаҳарлар кўпни ташкил қилади. Чуст ҳам тожиклар истиқомат қиладиган шаҳарчалардан бири. Лекин бугунги кунда ўша ҳудуд аҳолисининг тили туркий тил таъсири остида қолиб, жуда кулгили ҳолга келиб қолган. Сўзлашувда туркий тилдаги сўз-жумлаларни тожик тили билан аралаштириб ишлатишлари оқибатида янгича қоришиқ гаплар тўқилганини эшитиш мумкин.</p>
+
+      <p>Бўлиб ўтган бу гап-сўзлар мобайнида у кишининг истар-истамас жавоб бераётганини кўриб, яна саволга тутиб танг аҳволда қолдиришни истамадим. Бошига бирор кулфат тушган, юрагида ғам-қайғуси бўлса керак, чунки бундай жойларда беғам-беташвиш кишилар ўтирмайдилар, албатта. Бу ерга келган ҳар бир одамнинг ўзига яраша бир дарди бор, бошқасининг дарду ғами эса уникидан ортиқ бўлса ортиқки, асло кам эмас.</p>
+
+      <p>Шундай мулоҳазалар билан уни ўз ҳолига қўйдим. Вақти келиб, ўзи суҳбатдошга эҳтиёж сезади, чунки бу ер шунчалар юракни сиқадиган жойки, гаплашмасликнинг асло иложи йўқ. Бу ерда тасодифий икки-уч оғиз ундан-бундан сўзлашишнинг ўзи кишига кўп роҳат бағишлайди.</p>
+    </div>
+  </div>
+  <div class="folio">60</div>
+</section>
+
+<section class="page-card prose-page" id="page-61">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 61</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Маълум вақт ўтгач, бир-икки расмий савол-жавоблардан кейин бу кишининг чиндан ҳам оддий одам эмаслиги маълум бўлди. Катта истеъдод эгаси ва ўқимишли-илмли шахс бўлиб, сўфисифат одам ҳам эмаслигини айтиб ўтишим керак.</p>
+
+      <p>У кишининг кўнглини кўтариш мақсадида: “Ҳозирги оғир аҳволингиздан, бу қийин ва ноқулай шароитдан кўп сиқилманг, бундай кулфатлар, азоб-уқубатлар кўплаб улуғларнинг бошига тушган. Булар сиқилишингизга арзимайди. Хусусан, бу азобу машаққатлар Ҳақ ва ҳақиқат йўлида кўрилса, у одам нақадар бахтли!” – дедим, сўнг мана бу байтни ўқидим:</p>
+
+      <p style="text-align:center; text-indent:0;">
+        Осмон саҷда кунад пеши Замин, ки дар ӯ<br>
+        Як-ду кас як-ду нафас баҳри Худо биншинад.
+      </p>
+
+      <p style="text-indent:0;">(Бир-икки одам бир-икки нафас бўлса-да, Худони ёдга олиб ибодатда ўтиргани учун Осмон Замин олдида сажда қилсин).</p>
+
+      <p>Шу сингари тасалли берувчи гаплар ва ушбу байт унинг мижозига тўғри келгандай бўлди, назаримда. Унда ҳаяжон пайдо бўлганини сездим, кўзларида ёш айланди. Дардли одамлиги аниқ бўлди. Бироздан сўнг:</p>
+
+      <p>– Субҳоналлоҳ, бу жойларда ҳам шундай шахсларни кўриш мумкин экан... – деди.</p>
+
+      <p>– Бундай кишиларнинг ўрни шундай жойлардадир! – дедим.</p>
+
+      <p>Шундан кейинги суҳбатларимиз қизғин тус олди. Кундузлари-ю, узун кечалар турли мавзуларда – тарих ва адабиёт, оилавий-ҳаётий масалалару бошқа ҳар хил воқеалардан суҳбатлашардик, сўзлаб берардик, эшитар эдик. Гўё бу суҳбатларимизнинг охири йўқдек – ҳеч тугамас эди.</p>
+
+      <p>Чунки бу киши кўп ўқиган, улкан билим эгаси, араб, турк, форс тиллари ва адабиёти, ислом тарихи сингари кўп соҳаларни жуда пухта эгаллаган эди. Араб, турк ва форс тилларидаги кўплаб шеърларни ёд билар, араб тилида равон сўзлашарди. Бир неча бор текшириш учун маълум...</p>
+    </div>
+  </div>
+  <div class="folio">61</div>
+</section>
+
+<section class="page-card prose-page" id="page-62">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 62</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>...муддат араб тилида суҳбатлашдик – у киши мендан тез ва равон гаплашиши маълум бўлди. Зеро, у араб тилида таҳсил олган, бундан ташқари кўп йиллар мобайнида араб тилида дарс берган экан. Ҳаж зиёрати вақтида Маккаи шариф ҳузуридаги Ҳужож мажмуасида Мовароуннаҳр ҳожилари номидан нутқ сўзлаганини ҳикоя қилиб берди. Юксак салоҳияти нутқидан кўриниб турарди.</p>
+
+      <p>Наманганнинг Косонида истиқомат қилувчи кишиларидан экани маълум бўлди. Асли тожикзабон ва уламо оиласидан. Дастлаб отаси қўлида таҳсил олган ва кейинчалик Намангандаги отаси қурган ёки отасига атаб қурилган мадрасада дарс берган. Хулоса, бу билимли одам бизнинг замонамизда камдан-кам топиларди.</p>
+
+      <p>Кунларнинг бирида яна бир кишини келтириб бизга ҳамроҳ қилдилар – энди уч киши бўлдик. Бу рус киши қурилиш муҳандиси экан. У қамалишидан олдин Самара ва Оренбург орасида қатновчи темирйўл эгаси бўлган. Биз ва бу янги меҳмонимиз ўртасида яна танишув бошланди.</p>
+
+      <p>Бу муҳандис “иш жараёнида совуққонлик ва қасддан жиноят содир этган” деган айб билан қамоққа олинган. Муҳандислар маркази ҳайъати раиси лавозимида ишлаганида гўёки Амударё сувини гиёҳ ўсмайдиган чўлга буриб юборган ва бу хато оқибатида у ерда бошқа ўсимлик ўсган. Шу айб сабабидан уни яна тергов қилардилар. Ўша йилларда бутун ҳудудни эгаллаб олган нодон-жоҳиллар у жойни ҳам ўзларига макон қилган эдилар...</p>
+
+      <p>Хулоса, ҳар куни уни тез-тез олиб кетиб сўроқ қилардилар. Бу ернинг тартиби ҳар бир айбдор учун ана шундай эди.</p>
+
+      <p>Ўзимиз шундай аҳволда бўлишимизга қарамай, у ёқ-бу ёқдан суҳбатлашардик, бир-биримизга савол бериб, ким, қандай, нима бўлганини сўраб билардик. Орада бизнинг мулламиз:</p>
+    </div>
+  </div>
+  <div class="folio">62</div>
+</section>
+
+<section class="page-card prose-page" id="page-63">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 63</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>– Бу рус киши нима иш қиларкан? – деб сўради мендан.</p>
+      <p>– Муҳандис экан, – дедим.</p>
+      <p>– Жуда соз, – деди у. – Муҳандис бўлса демак, риёзиётдан хабари бор. Истаса олий математикадан бир масала берсам, шуни ечса...</p>
+
+      <p>Мен мулланинг истагини рус кишисига тушунтирдим. У ҳам хурсанд бўлиб қабул қилди ва:</p>
+
+      <p>– Бу кишининг математика илмидан хабари борми? – деб сўради.</p>
+
+      <p>– Кўрамиз, – дедим мен.</p>
+
+      <p>Кейин мулла математик тенгламалардан айтди. Бироздан кейин муҳандис масалани ҳал қилди. Яна бошқа масала берди. Уни ҳам ечгач, муҳандис туришию, уст-боши бир аҳволдаги, европаликка умуман ўхшамаган бу кишининг мураккаб масалаларни билишидан жуда ҳайратга тушди ва:</p>
+
+      <p>– Бу киши қаерда таҳсил олган? – дея сўради. Мен таржимонлик қилардим.</p>
+
+      <p>– Наманганда!</p>
+      <p>– Қайси дорулфунунда?</p>
+      <p>– Отамнинг мадрасасида!</p>
+      <p>– Отангиз қаерда таҳсил олган?</p>
+      <p>– Наманганда.</p>
+      <p>– Қайси мадрасада?</p>
+      <p>– Оталарининг мадрасасида.</p>
+
+      <p>Муҳандис:</p>
+
+      <p>– Бу ўлкада одамларга олий математикани ўргатадиган мадраса борми? – деб сўради.</p>
+
+      <p>– Шунга ўхшаяпти, – дедим.</p>
+
+      <p>Муҳандис муллани имтиҳон қилиш мақсадида унга турли мисол-масалаларни берар, бизнинг мулла ҳам европача рақамларда, ўзига хос йўллар билан масалани ҳал қилар, кунларимиз шу тарзда ўтарди.</p>
+    </div>
+  </div>
+  <div class="folio">63</div>
+</section>
+
+<section class="page-card prose-page" id="page-64">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 64</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Кейинги кунларда яна бир-икки асирлар келди. Улардан бири қари яҳудий врач эди. Унинг айби меньшевиклар партиясига мансублиги бўлиб, шу айби учун Москвада қолиши лозим кўрилмай Тошкент қамоқхонасига юборилган.</p>
+
+      <p>Бўлиб ўтган савол-жавоблардан кейин унинг кимлиги ва қандайлигини билган бизнинг муаллим деди:</p>
+
+      <p>– Яхши бўлди, энди табиб-мутахассисимиз ҳам бор.</p>
+
+      <p>Ва менга хитобан:</p>
+
+      <p>– Сиз бундан сўранг-чи, мана бу касалликнинг ташхиси қандай бўлади, – деди.</p>
+
+      <p>Мен мулланинг истагини яҳудий врачга етказдим. У:</p>
+
+      <p>– Бу кишининг тиббиётдан хабари борми? – деди.</p>
+
+      <p>– Биламан деб, даъво қиляпти, – дедим.</p>
+
+      <p>Келишиб ҳар иккисининг янги келган, озғин, ранглари учган маҳбус устида тажриба ўтказишларини ва унинг қандай касал билан оғриганини аниқлашларини айтдим. Дастлаб бизнинг мулла уни обдон текширди, томир уришини, кўзлари ва танасини кўрди, у ёқ-бу ёқдан савол берди ва:</p>
+
+      <p>– Касалини топдим, касали бунақа-бунақа... – деди.</p>
+
+      <p>Навбат врачга келди, у ҳам ҳар томонлама кўрди ва:</p>
+
+      <p>– Мулла нима деяпти? – деди. Мулла нима деган бўлса унга айтдим.</p>
+
+      <p>– Тўғри топибди, мулла қандай белгиларни айтган бўлса – худди шундай, – деди у. Кейин сўради:</p>
+
+      <p>– Сиз бу касалликни қандай даволайсиз?</p>
+
+      <p>Мулла бир қанча гиёҳ номларини айтди, фалон гиёҳнинг томири, фалон ўсимлик ва фалон-фалонлар бунга даво бўлади. Улар ниманинг уруғи ва қандай ўсимликлар эканини унга тушунтирдик, буларни аниқлаб билганидан кейин врач деди:</p>
+
+      <p>– Тўғри. Биз бугунги кунда тиббиётда ўша сиз айтаётган даволаш манбаларидан фойдаланамиз...</p>
+    </div>
+  </div>
+  <div class="folio">64</div>
+</section>
+
+<section class="page-card prose-page" id="page-65">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 65</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>...ҳозирда кўпроқ ўша гиёҳ-ўсимликларнинг ўзидан ёки уларнинг баъзи туридан дори-дармон тайёрланади. Кейин врач:</p>
+
+      <p>– Сиз қайси дорулфунунда таҳсил олгансиз, Миср ёки Истамбулда ўқиган бўлсангиз керак? – деб сўради.</p>
+
+      <p>– Наманганда! – деди мулла.</p>
+      <p>– Қайси дорулфунунда?</p>
+      <p>– Отамнинг мадрасасида!</p>
+
+      <p>Врач менга қаради ва:</p>
+      <p>– Бу мамлакатда тиббиёт ўқитиладиган шундай мадрасалар борми? – деб сўради.</p>
+
+      <p>– Шундайлиги маълум бўляпти, – дедим.</p>
+
+      <p>Шу тариқа бу киши эгаллаган барча билимлар бирма-бир ошкор бўлиб борарди. Булар мен билмайдиган илмлар эди. Билган барча илмларимдан эса мулла яхши хабардор эди. Бундан ташқари, ислом ҳуқуқшунослигини чуқур эгаллаган эди, кейинроқ у кишининг фатво бериши ҳам маълум бўлди.</p>
+
+      <p>Шу зайлда ҳар куни шеърхонлик, муҳокама-ю, мунозаралар давом этарди. У мени Бедил сингари шоирларнинг мураккаб байтлари билан имтиҳон қилиб синар, баъзида тушунтирардим, баъзида эса ўзи шарҳлаб берарди. Ана шу сингари суҳбатлардан бири Бедил девони матлаъидаги “сар ба муҳр” сўзларининг одамлар томонидан “миҳр” деб ўқилиши тўғрисидаги байт хусусида бўлганди.</p>
+
+      <p>У Бедилнинг мана бу мисрасини ўқиди:</p>
+      <p style="text-align:center; text-indent:0;">“Қабза кард ангушти ҳайрат дар даҳон шамшерро”.</p>
+
+      <p>Унинг менга ўқиб берган шеърларидан мана бу байт ёдимда қолган:</p>
+      <p style="text-align:center; text-indent:0;">
+        “Бе субҳ шабе хоҳам бо ӯ ғами дил гӯям,<br>
+        Ман гиряму ӯ хандад, танҳо ману танҳо ӯ”.
+      </p>
+
+      <p>Шу орада мен ҳам қуйидаги ғазални унга ўқиб бердим:</p>
+      <p style="text-align:center; text-indent:0;">
+        “Хабар диҳед ғизолони кӯҳу саҳроро,<br>
+        Дигар ба ман напаронанд тири иморо”.
+      </p>
+
+      <p style="text-indent:0;">(Тоғу саҳроларда юрган оҳуларга хабар беринг, менга бошқа имо ўқларини отмасинлар).</p>
+    </div>
+  </div>
+  <div class="folio">65</div>
+</section>
+
+<section class="page-card prose-page" id="page-66">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 66</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Жуда мамнун бўлди ва:</p>
+      <p>– Кимнинг шеъри? – деб сўради.</p>
+      <p>– Самарқандлик шоирнинг шеъри, у ҳозирда ҳаёт, – жавоб бердим мен.</p>
+
+      <p>– Йўқ, ҳозирда бундай иқтидорли шоир бу мамлакатда топилмайди. Қадим шоирлардан бўлса керак, – деди.</p>
+
+      <p>Ҳеч нарса демадим, лекин унинг бу мақтови менга жуда хуш ёқди. Чунки шеър ўзимники эди, озодлик кунларида ёзилган...</p>
+
+      <p>Бизнинг ёнимиздаги хонада Шо(ҳ)расул номли тошкентлик муаллим ва ёзувчи ўтирарди. У билан ташқарида танишгандим. Жуда синчков ва ҳаракатчан одам, у маҳбуслар ҳаётидан кўплаб янги хабарларни етказиб турар, гўё бизнинг “информбюро”миз эди.</p>
+
+      <p>Бир куни мендан:</p>
+      <p>– Сиз билан бирга ҳамроҳларингиздан яна кимлар бор? – деб сўради.</p>
+
+      <p>Мен кимлар борлигини бирма-бир айтиб, гап орасида бу мулла ҳақида ҳам гапирдим.</p>
+
+      <p>– Ў-ў-ў, бу киши наманганлик Камолхон Тўранинг ўғиллари Носирхон Тўра бўладилар. Оталари ҳам мулла, ҳам катта шайх эди. Бу кишининг ўзи Мухторият вақтида Хўжандда муаллим, Маориф вазири бўлган эдилар. Мендан салом айтинг, – деди.</p>
+
+      <p>Кейинчалик маълум бўлдики, бизнинг мулламиз шўро ҳукуматига қарши мухолифат ҳаракати йўлбошчиларидан бўлиб, миллий армия мағлубиятга учрагач, бу киши ҳам хорижга кетиш ниятида эски кийимларни кийиб деҳқон қиёфасида кетаётганида, чегарада қўлга олинган.</p>
+
+      <p>Ўзи бу ҳақда: “Бепарволик қилдим, зиёфатга бориб қимизхўрлик қилиб юрдим, валлоҳ, ўтиб кетардим”, – деб айтган эди. Йўлда хуржунидан шўро ҳукумати кирдикорлари қоралаб ёзилган рисоласи топилган. Ўзи, икки ўғли ва кўплаб тарафдорлари қамоққа олинган.</p>
+    </div>
+  </div>
+  <div class="folio">66</div>
+</section>
+
+<section class="page-card prose-page" id="page-67">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 67</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Кундузи уни яна юқорига олиб чиқдилар. Бир соатлар ўтгач жуда тушкун ҳолда қайтиб келди. Уни бу аҳволда кўриб нима бўлганини сўрашга ҳам журъатим етмади. Бироздан сўнг ўзи:</p>
+
+      <p>– Ўлимга ҳукм қилинганим тўғрисидаги ҳукмномани ўқиб бердилар. Имзоладим, – деди ва жим бўлди.</p>
+
+      <p>Бу хабарни эшитиб шунчалик қайғуга ботдимки, қайғумнинг чек-чегараси йўқ эди.</p>
+
+      <p>Дарҳақиқат, бу кишининг тақдири бошқача якун топиши мумкин ҳам эмас эди. Илму маърифатда тенгсиз, улкан салоҳият эгаси бўлган бу инсон бекордан-бекорга нобуд қилинаётган эди. Унинг қадрини ким ҳам биларди, унинг қандай шахс эканини ким ҳам тушунарди?! Бундай шахслар ҳар куни ва ҳар замонда дунёга келавермаслигини уларнинг қайси бири англаб етарди?!</p>
+
+      <p>Бу мард инсон шу юрт маданиятини ўзида мужассам этган қадимий илму маърифат намояндаларидан бири эди. Бугунги кунда ғарбнинг замонавий илмларини эгаллаб, сиз билишингиз билан фахрланадиган илмларни у ҳам билишини исботлаганди. У ўз ҳол тилида: нафақат Самарқанду Бухоро аҳли, балки бир наманганлик ҳам юрт саодати, миллат корига ярайдиган зарурий илмларни ўргана олади, – демоқчи бўларди.</p>
+
+      <p>Аслида эса илму маърифат ва жасорат тимсоли бўлган бу шахсни тақдирлаш лозимлигини саводсиз, онгсиз ва лоқайд хорижлик маъмурлар қаердан тушунсин?!</p>
+
+      <p>Агар бу миллат ўз юртида ўзи ҳукмронлик қилганида, бундай кишини ўлдиришларига йўл қўймас, ҳар қандай йўл билан бўлса-да, ҳимоя қилган бўларди. Лекин бу гапларни ким айта оларди ва кимга айта оларди?! Мамлакат бир неча золим, нобакорлар қўли остида, юрт эгалари ҳуқуқсиз ва қадрсиз!</p>
+    </div>
+  </div>
+  <div class="folio">67</div>
+</section>
+
+<section class="page-card prose-page" id="page-68">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 68</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>Кўз ёшларимиз тинмай йиғлаймиз, оҳу фиғонлар чекамиз, умидсизлик ва бахтсизликлар ичида яшаймиз. Ўз диёримизда гўё ғариблардек қон ютамиз, дод-фарёдимиз ҳеч қаерга етиб бормайди. Бу мавзуда ҳар қанча марсия айтсак ва ёзсак кам. Қайғу-ҳасратимиз шунчалар оғир эдики, ҳеч бир қалам буни тасвирлай олмайди.</p>
+
+      <p>Ваҳоланки, бу кишининг ҳеч бир айбу гуноҳи йўқ эди. Унинг гуноҳи – ўз мамлакатининг озод бўлишини истагани эди. Унинг айби келгинди босқинчиларнинг қаллоб қўлларини калта қилишни истагани эди! Унинг айби – шиддат-шижоати-ю ҳаққини талаб қилгани эди, холос!</p>
+
+      <p>Ноиложлик-чорасизликдан қўлимга қалам олиб, ўша куни бу улуғ инсонга тасалли бериш мақсадида қуйидаги байтларни ёздим ва унга ўқиб бердим:</p>
+
+      <p style="text-align:center; text-indent:0;">
+        “Сабо, эй баридӣ диёри ҳабибам,<br>
+        Паёме бар аз доғи дил бар табибам.”
+      </p>
+
+      <p style="text-indent:0;">(Сабо, эй ҳабибим диёрига борувчи чопар, дилимнинг доғидан табибимга хабар олиб бор).</p>
+
+      <p>Бу ғазалнинг мендан ўғирлаб кетилган нусхасига замонанинг фозил кишиларидан андижонлик Абдулла эшон мухаммас боғлаган эди. Бу мухаммас маҳбуслар орасида қўлма-қўл бўлиб, кўп муҳокама-ю, мунозараларга сабаб бўлди. У мухаммас ҳали менга етиб келмасиданоқ ҳаммамизни қайтадан қамоққа ола бошладилар.</p>
+
+      <p>Кўплаб маҳбуслар поёнсиз мамлакатнинг олис бурчакларига жўнатилди. Уларнинг аксарияти дарахтзору чангалзорларда чидам бўлмас даражадаги оғир меҳнат остида дунёдан ўтдилар... Мен ва яна бир неча асирлар касаллигимиз ва ҳолсизлигимиз сабабидан шу ерда қолдирилганимиз ҳам айтилмай қолмасин.</p>
+
+      <p>Ўша кеча биз ухламадик, чунки бу мотам туни эди. Бу мотам нафақат шу мамлакат фарзандининг, балки улуғ намоянданинг, шу ўлка илму маърифатини ўзида мужассам этган тирик ёдгорликнинг, мамлакат озодлиги...</p>
+    </div>
+  </div>
+  <div class="folio">68</div>
+</section>
+
+<section class="page-card prose-page" id="page-69">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 69</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>...кураш майдонида жонини қурбон қилган курашчининг мотами эди! Эҳтимол, бу халқ ўз шаҳидларини ёдга оладиган кунлар келар...</p>
+
+      <p style="text-align:center; text-indent:0;">
+        “Дар орзуи ин сару савдо гудохтем,<br>
+        Ёдоварӣ намо, эй Худо, ки накарди ҳимояте”
+      </p>
+
+      <p style="text-indent:0;">(Шу орзу-армонлар савдосида куйдик, ёдингда тут, эй Худо, бизни ҳимоянгга олмадинг...)</p>
+
+      <p>Яна икки-уч ой мобайнида ҳамроҳ бўлдик. Сўнгги кунларда у даҳшатли тушлар кўриб алаҳсираб чиқар, уйқуси жуда безовта эди.</p>
+
+      <p>Бир куни тунда ўзларининг одатлари бўйича ҳамма ухлаганидан кейин биз ётган хонанинг темир эшиги овозсиз очилди. Ҳаммадан олдин мен уйғондим.</p>
+
+      <p>– Камолов қайси бири? – деб сўрадилар мендан.</p>
+      <p>Кўрсатдим.</p>
+      <p>– Уйғот, – дедилар.</p>
+      <p>– Ўзингиз уйғотинг, – дедим.</p>
+
+      <p>Унинг оёғидан тортдилар.</p>
+      <p>“Субҳаналлоҳ” – деб ўрнидан турди.</p>
+      <p>– Нарсаларингни кўтар, – дедилар.</p>
+
+      <p>У нарсаларини йиғиштирди ва ташқарига чиқди. Ташқаридан “Жим бўл!” буйруғини англатувчи “Тиш!” – “Тиш!” – деган овоз келарди.</p>
+
+      <p>“Отувга олиб кетилаётган маҳбусни қаршилик қилмаслиги ва овозини чиқармаслиги учун қўл-оғзини боғлайдилар”, – деб айтишарди кўпни кўрган тажрибали кишилар. Уни шу аҳволда олиб кетдилар.</p>
+
+      <p>Биз қандай ҳолатда бўлсак, шу кўйи қотиб қолдик. Анча вақт ўзимизнинг узундан-узун мотамсаро фикру хаёлимиз билан ўтириб, тонгга яқин ҳар томонга чўзилиб ухлаб қолдик...</p>
+
+      <p>Туш кўрдим: у янги ва чиройли кийимлар кийган, юзлари нурли, жуда хурсанд. “Кўрдингизми, улар менга...”</p>
+    </div>
+  </div>
+  <div class="folio">69</div>
+</section>
+
+<section class="page-card prose-page" id="page-70">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="page-meta">Саҳифа 70</div>
+  <div class="page-inner">
+    <div class="prose">
+      <p>...нималар қилдилару мен қандай даражага етишдим!” – деяпти. Худойим мақомини олий қилсин...</p>
+
+      <p>Катта ўғлини ҳам ўлдирганларини эшитдим. Кичик ўғли Ҳасанхонни Тошкентдаги умумий қамоқхонада, ундан кейин Туясарой лагерида кўрдим. Ёши йигирмадан ўтган, отасидай – жуда салоҳиятли йигит. Унга уч йил муддат беришган экан. “Барибир қочаман”, – дерди у. Бир куни қамоқхона деворидан ошиб қочгани, маълум муддат Хоразмда юриб, кейин Чинга ўтгани хабарини эшитдим...</p>
+
+      <p>Бу достон шу билан якунига етди. Биз қандай чорасизликда қолган бўлсак, ўша ҳолимизча қолдик ва ҳануз қолмоқдамиз...</p>
+
+      <p>1954 йил, 27 май, Самарқанд.</p>
+
+      <p style="text-align:center; margin-top:28px; text-indent:0;">
+        Носирхон Тўра Камолхон Тўраев.<br>
+        (Қамоққа олинишидан аввалги ва қамоққа олингандан кейинги суратлари)
+      </p>
+    </div>
+  </div>
+  <div class="folio">70</div>
+</section>
+        <section class="page-card prose-page" id="page-71">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 71</div>
+          <div class="page-inner">
+            <div class="chapter-head toc-head">
+              <h2>МУНДАРИЖА</h2>
+            </div>
+            <ol class="toc-list">
+              <li><a href="#page-2"><span>Bibliografik ma’lumot</span><span class="dots"></span><strong>2</strong></a>
+              </li>
+              <li><a href="#page-3"><span>VADUD MAҲMUD (1897–1975)</span><span
+                    class="dots"></span><strong>3</strong></a></li>
+              <li><a href="#page-4"><span>Soʻzboshi</span><span class="dots"></span><strong>4</strong></a></li>
+              <li><a href="#page-6"><span>Gʻazallar</span><span class="dots"></span><strong>6</strong></a></li>
+              <li><a href="#page-7"><span>Muhammas</span><span class="dots"></span><strong>7</strong></a></li>
+              <li><a href="#page-8"><span>Baytlar</span><span class="dots"></span><strong>8</strong></a></li>
+              <li><a href="#page-8"><span>Fardlar</span><span class="dots"></span><strong>8</strong></a></li>
+              <li><a href="#page-9"><span>Ruboiylar</span><span class="dots"></span><strong>9</strong></a></li>
+              <li><a href="#page-53"><span>Vадуд Маҳмуд рубоийлари матнидан фотонусха намуналари</span><span
+                    class="dots"></span><strong>53</strong></a></li>
+              <li><a href="#page-58"><span>Ilmu ma’rifat tajassumi. Xotira</span><span
+                    class="dots"></span><strong>58</strong></a></li>
+              <li><a href="#page-71"><span>Mundarija</span><span class="dots"></span><strong>71</strong></a></li>
+              <li><a href="#page-72"><span>Nashr ma’lumotlari</span><span class="dots"></span><strong>72</strong></a>
+              </li>
+            </ol>
+          </div>
+          <div class="folio">71</div>
+        </section>
+        <section class="page-card center-page" id="page-72">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="page-meta">Саҳифа 72</div>
+          <div class="page-inner">
+            <div class="endpage">
+              <div class="verse">Зебинисо Хуррамова<br />
+                Ўқув-услубий қўлланма<br />
+                ХХ аср Самарқанд адабий ҳаракатчилиги<br />
+                мумтоз адабиёт вакиллари<br />
+                (1920-1990 йиллар)<br />
+                Қайта тўлдирилган нашр.</div>
+              <div class="verse">Муҳаррир: Асадулло ШУКУРОВ<br />
+                Техник муҳаррир: Абдушукур ИСМОИЛЗОДА<br />
+                Мусаҳҳиҳ: Зебо ИСМАТУЛЛОЕВА<br />
+                «Маҳорат» нашриёт-матбаа ижод уйи<br />
+                100129. Самарқанд шаҳри,<br />
+                Анҳор кўчаси, 33 уй.<br />
+                Тасдиқнома: № 3278 (13.12.2021)<br />
+                Теришга 2025 йил 3 ноябрда берилди.<br />
+                Босишга 2025 йил 27 декабрда рухсат этилди.<br />
+                Бичими 84х1081/16 «Times New Roman» гарнитурасида<br />
+                офсет босма усулида офсет коғозида босилди.<br />
+                4,75 шарт.б.т. 4,2 ҳисоб нашр табоғи.<br />
+                Адади 50 нусха. 27/12-сон буюртма.<br />
+                «Бунёдкор авлод матбуоти» МЧЖ босмахонасида чоп<br />
+                этилдди. Самарқанд шаҳри, Анҳор кўчаси, 33-уй.</div>
+            </div>
+          </div>
+          <div class="folio">72</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <a class="top" href="#top">Yuqoriga</a>
+  <script>
+    const box = document.getElementById('searchBox');
+    const cards = [...document.querySelectorAll('.page-card')];
+    function clearMarks(node) {
+      node.querySelectorAll('mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+    }
+    function highlight(card, term) {
+      clearMarks(card);
+      if (!term) return;
+      const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      const re = new RegExp(term.replace(/[.*+?^${}()|[\]\]/g, '\$&'), 'gi');
+      nodes.forEach(node => {
+        if (!node.nodeValue.trim()) return;
+        const text = node.nodeValue; let last = 0; let match; let found = false;
+        re.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        while ((match = re.exec(text)) !== null) {
+          found = true;
+          frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+          const mark = document.createElement('mark');
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          last = match.index + match[0].length;
+        }
+        if (!found) return;
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+    box.addEventListener('input', e => {
+      const term = e.target.value.trim();
+      cards.forEach(card => {
+        highlight(card, term);
+        card.style.display = !term || card.textContent.toLowerCase().includes(term.toLowerCase()) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+
+</html>
